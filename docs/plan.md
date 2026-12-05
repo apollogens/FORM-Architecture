@@ -11,15 +11,9 @@
 
 ## Approved art direction
 
-Use oversized sans-serif typography, warm off-white backgrounds, deep navy text, and cobalt accents. Pair asymmetrical editorial grids with architectural photography, drawings, generous whitespace, thin rules, and restrained motion. Build the compositions with live text and individual image assets. Keep the reference screenshots out of page backgrounds. Avoid generic AI aesthetics, gradients, excessive cards, and decorative icons.
+Use oversized sans-serif typography, warm off-white backgrounds, deep navy text, and cobalt accents. Pair asymmetrical editorial grids with architectural photography, drawings, generous whitespace, thin rules, and restrained motion. Avoid generic AI aesthetics and excessive cards.
 
-| Reference | Composition cues |
-| --- | --- |
-| Home | A near-full-width FORM masthead above selected work. Lead with a large photograph and pair a smaller photograph with a drawing. |
-| Projects | Oversized page title, slim filter rail, a wide featured image with a cobalt information panel, and alternating image-and-text previews. |
-| About | Large title and short introduction, with architectural photography balanced against practice figures and disciplines. |
-| Contact | Oversized title, concise invitation, ruled contact rows, prominent email action, and a separate location panel. |
-| Footer | Thin top rule, bold studio mark, and spaced columns for navigation, services, and secondary content. Reserve the right-column treatment for approved content. |
+The [reference index](references/README.md) contains the five original files, dimensions, and surface-specific acceptance criteria. These files stay under `docs/references/`, outside the `public/` deployment root. Apply the mandatory [visual fidelity protocol](../AGENTS.md) to each UI task.
 
 ## Design foundations
 
