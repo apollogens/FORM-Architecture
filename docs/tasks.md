@@ -15,7 +15,8 @@ Complete dependencies before starting a task. Verify each increment against its 
 
 ## Phase 02 — Design foundations and shared navigation
 
-- [ ] **02.01 Establish visual tokens** (after 01.01). Record exact font and color choices, apply shared typography and spacing, and verify text contrast against the specification.
+- [x] **02.01 Establish visual tokens** (after 01.01). [Design foundations](plan.md#design-foundations) records the palette, locally hosted Manrope, license, typography, and grid rules.
+  - Verified with `npm run verify` and a temporary Chromium specimen at 320, 390, 768, and 1440 CSS pixels. Typography fit without clipping, the grid resolved to 4, 4, 8, and 12 tracks, and the font loaded locally without failed requests. Keyboard focus was visible, reduced motion disabled the transition, and text contrast measured 16.33:1 for navy on off-white and 7.40:1 for the cobalt and off-white pairing.
 - [ ] **02.02 Add shared header and page shell** (after 02.01). The shell provides a skip link, landmarks, and primary navigation with visible keyboard focus. Verify narrow and wide layouts on the foundation page. Verify route targets as pages land.
 
 ## Phase 03 — Home

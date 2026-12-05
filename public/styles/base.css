@@ -1,13 +1,37 @@
+@font-face {
+  font-family: Manrope;
+  src: url('../fonts/manrope-latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+}
+
 :root {
-  /* Provisional palette until the Phase 02 token decisions. */
-  --color-background: #f7f5f2;
-  --color-text: #0a163a;
+  --color-background: #f7f5f3;
+  --color-text: #081638;
   --color-accent: #233dcc;
+  --color-rule: #737e9d;
+
+  --font-sans: Manrope, system-ui, sans-serif;
+  --type-body: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --type-heading: clamp(1.5rem, 1.2rem + 1.5vw, 2.75rem);
+  --type-display: clamp(2.5rem, 1.3rem + 6vw, 7.5rem);
+
+  --space-stack: clamp(1rem, 3vw, 2rem);
+  --space-section: clamp(2.5rem, 7vw, 6rem);
+  --layout-width: 100rem;
+  --layout-gutter: clamp(1rem, 4vw, 3.5rem);
+  --grid-gap: clamp(0.75rem, 2vw, 1.5rem);
+
+  --border-rule: 1px solid var(--color-rule);
+  --focus-width: 2px;
+  --motion-duration: 150ms;
+  --motion-easing: ease-out;
 
   background-color: var(--color-background);
   color: var(--color-text);
-  font-family: system-ui, sans-serif;
-  line-height: 1.5;
+  font-family: var(--font-sans);
+  line-height: 1.55;
 }
 
 *,
@@ -18,4 +42,77 @@
 
 body {
   margin: 0;
+  font-size: var(--type-body);
+}
+
+main {
+  padding-block: var(--space-section);
+}
+
+h1,
+h2 {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+h1 {
+  font-size: var(--type-display);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+}
+
+h2 {
+  font-size: var(--type-heading);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+a {
+  color: var(--color-accent);
+  text-underline-offset: 0.2em;
+  transition: color var(--motion-duration) var(--motion-easing);
+}
+
+a:hover {
+  color: var(--color-text);
+}
+
+:focus-visible {
+  outline: var(--focus-width) solid currentColor;
+  outline-offset: 0.25rem;
+}
+
+.editorial-grid {
+  --grid-columns: 4;
+
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  gap: var(--space-stack) var(--grid-gap);
+  max-inline-size: var(--layout-width);
+  margin-inline: auto;
+  padding-inline: var(--layout-gutter);
+}
+
+.editorial-grid > * {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 48rem) {
+  .editorial-grid {
+    --grid-columns: 8;
+  }
+}
+
+@media (min-width: 64rem) {
+  .editorial-grid {
+    --grid-columns: 12;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-duration: 0ms;
+  }
 }
