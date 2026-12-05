@@ -1,0 +1,21 @@
+:root {
+  /* Provisional palette until the Phase 02 token decisions. */
+  --color-background: #f7f5f2;
+  --color-text: #0a163a;
+  --color-accent: #233dcc;
+
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}

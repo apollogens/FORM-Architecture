@@ -10,7 +10,8 @@ Complete dependencies before starting a task. Verify each increment against its 
 
 ## Phase 01 — Foundation
 
-- [ ] **01.01 Initialize the static foundation** (after 00.02). The npm manifest and lockfile contain development tooling only. `npm run dev` serves a semantic HTML entry point with base CSS and an ES module. `npm run lint` and `npm test` pass with ESLint flat config and a Chromium smoke test covering asset loading, errors, and overflow. Generated tooling files are ignored, and `public/` serves independently.
+- [x] **01.01 Initialize the static foundation** (after 00.02). The npm manifest and lockfile contain development tooling only. `npm run dev` serves a semantic HTML entry point with base CSS and an ES module. ESLint flat config and Playwright run via `npm run verify`. Generated tooling files are ignored.
+  - Verified with a clean `npm ci`, the local server, and four passing Chromium smoke tests at 320, 390, 768, and 1440 CSS pixels. HTML, CSS, and the ES module loaded without browser errors, failed local requests, or horizontal overflow. An isolated copy of `public/` also loaded at a nested path on a separate static server with and without JavaScript.
 
 ## Phase 02 — Design foundations and shared navigation
 

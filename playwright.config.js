@@ -1,0 +1,15 @@
+import { defineConfig } from '@playwright/test';
+
+const port = 4174;
+const baseURL = `http://127.0.0.1:${port}`;
+
+export default defineConfig({
+  testDir: './tests',
+  projects: [{ name: 'chromium', use: { browserName: 'chromium' } }],
+  use: { baseURL },
+  webServer: {
+    command: 'node dev-server.js',
+    env: { PORT: String(port) },
+    url: baseURL,
+  },
+});

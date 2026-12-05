@@ -1,0 +1,20 @@
+{
+  "name": "form-architecture",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24"
+  },
+  "scripts": {
+    "dev": "node dev-server.js",
+    "lint": "eslint . --max-warnings 0",
+    "test": "playwright test",
+    "verify": "npm run lint && npm test"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.2",
+    "eslint": "^10.16.0"
+  }
+}
