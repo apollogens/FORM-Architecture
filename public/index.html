@@ -6,11 +6,62 @@
     <title>FORM Architecture Studio</title>
     <link rel="icon" href="data:,">
     <link rel="stylesheet" href="./styles/base.css">
+    <link rel="stylesheet" href="./styles/site-header.css">
+    <link rel="stylesheet" href="./styles/site-footer.css">
     <script type="module" src="./scripts/main.js"></script>
   </head>
   <body>
-    <main class="editorial-grid">
+    <header class="editorial-grid site-header">
+      <a class="site-header__skip" href="#main-content">Skip to content</a>
+      <a class="site-header__brand" href="./index.html">
+        <span class="site-header__wordmark">FORM</span>
+        <span class="site-header__descriptor">Architecture Studio</span>
+      </a>
+      <button class="site-header__toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" data-menu-toggle hidden>Menu</button>
+      <nav class="site-header__nav" id="primary-navigation" aria-label="Primary">
+        <ul class="site-header__links">
+          <li><a class="site-header__link" href="./index.html" aria-current="page">Home</a></li>
+          <li><span class="site-header__link site-nav__pending">Projects<span class="site-nav__status"> (coming soon)</span></span></li>
+          <li><span class="site-header__link site-nav__pending">About<span class="site-nav__status"> (coming soon)</span></span></li>
+          <li><span class="site-header__link site-nav__pending">Contact<span class="site-nav__status"> (coming soon)</span></span></li>
+        </ul>
+      </nav>
+    </header>
+    <main class="editorial-grid" id="main-content" tabindex="-1">
       <h1>FORM Architecture Studio</h1>
     </main>
+    <footer class="editorial-grid site-footer">
+      <div class="site-footer__layout">
+        <div class="site-footer__identity">
+          <a class="site-footer__brand" href="./index.html">
+            <span class="site-footer__wordmark">FORM</span>
+            <span class="site-footer__label">Architecture<br>Studio</span>
+          </a>
+        </div>
+        <nav class="site-footer__navigation" aria-labelledby="footer-navigation">
+          <h2 class="site-footer__label" id="footer-navigation">Navigation</h2>
+          <ul class="site-footer__list">
+            <li><a class="site-footer__link" href="./index.html" aria-current="page">Home</a></li>
+            <li><span class="site-nav__pending">Projects<span class="site-nav__status"> (coming soon)</span></span></li>
+            <li><span class="site-nav__pending">About<span class="site-nav__status"> (coming soon)</span></span></li>
+            <li><span class="site-nav__pending">Contact<span class="site-nav__status"> (coming soon)</span></span></li>
+          </ul>
+        </nav>
+        <section class="site-footer__services" aria-labelledby="footer-services">
+          <h2 class="site-footer__label" id="footer-services">Services</h2>
+          <ul class="site-footer__list">
+            <li>Architecture</li>
+            <li>Interiors</li>
+            <li>Urban Design</li>
+          </ul>
+        </section>
+        <section class="site-footer__contact" aria-labelledby="footer-contact">
+          <h2 class="site-footer__label" id="footer-contact">Stay in touch</h2>
+          <p>Demo studio email</p>
+          <a class="site-footer__link" href="mailto:hello@form.example">hello@form.example</a>
+        </section>
+        <small class="site-footer__copyright">© 2026 FORM Studio.<br>All rights reserved.</small>
+      </div>
+    </footer>
   </body>
 </html>

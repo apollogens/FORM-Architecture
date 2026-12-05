@@ -1,6 +1,6 @@
 # FORM implementation checklist
 
-Complete dependencies before starting a task. Verify each increment against its acceptance criteria, review its diff, fix in-scope issues, and rerun affected checks. Update this checklist with verified outcomes. Start Phase 01 after Phase 00 approval.
+Start each phase after approval of its scope and completion of its dependencies. Execute its tasks together using the [phase workflow](../AGENTS.md#phase-workflow). Task checkboxes record verified work. Review the full diff and run full verification before reporting phase completion.
 
 ## Phase 00 — Specification
 
@@ -18,29 +18,35 @@ Complete dependencies before starting a task. Verify each increment against its 
 - [x] **02.01 Establish visual tokens** (after 01.01). [Design foundations](plan.md#design-foundations) records the palette, locally hosted Manrope, license, typography, and grid rules.
   - Verified with `npm run verify` and a temporary Chromium specimen at 320, 390, 768, and 1440 CSS pixels. Typography fit without clipping, the grid resolved to 4, 4, 8, and 12 tracks, and the font loaded locally without failed requests. Keyboard focus was visible, reduced motion disabled the transition, and text contrast measured 16.33:1 for navy on off-white and 7.40:1 for the cobalt and off-white pairing.
 - [x] **02.02 Integrate visual references** (after 02.01). The [reference index](references/README.md) maps all five original PNGs to their surfaces and dimensions. Verify readability, byte preservation, and exclusion from `public/`. Apply the [visual fidelity protocol](../AGENTS.md) to subsequent UI work.
-- [ ] **02.03 Add shared header and page shell** (after 02.01). The shell provides a skip link, landmarks, and primary navigation with visible keyboard focus. Verify narrow and wide layouts on the foundation page. Verify route targets as pages land.
+- [x] **02.03 Add shared header and page shell** (after 02.01, previously numbered 02.02). The foundation page has a banner, skip link, and primary navigation with visible keyboard focus and a current-page indicator. [Pending navigation destinations](plan.md#shared-layout) will be linked as their pages land.
+  - Inspected Chromium renders at 320, 390, 768, and 1440 CSS pixels. Verified grid alignment, keyboard focus, both Home links from a nested static deployment, and six passing tests via `npm run verify`.
 
-## Phase 03 — Home
+## Phase 03 — Shared layout
 
-- [ ] **03.01 Build Home** (after 02.02 and 02.03). The FORM masthead and selected-work composition follow the Home reference. Selected media has accessible alternatives and fits the viewport samples. Verify featured and index link destinations once Phase 04 is complete.
+- [x] **03.01 Refine the desktop header** (after 02.02 and 02.03). Studio identity and primary navigation align to the shared grid. Home is the current page, and pending destinations stay out of the tab order.
+- [x] **03.02 Enhance mobile navigation** (after 03.01). Verified button activation, Escape, focus recovery across the breakpoint, and visible navigation without JavaScript.
+- [x] **03.03 Add the shared footer and layout conventions** (after 03.01). The footer aligns the studio identity, navigation, services, contact, and copyright to the shared grid. The [layout conventions](plan.md#shared-layout) define how future pages adopt the shell.
 
-## Phase 04 — Projects and Project Details
+Phase verification passed with ESLint and nine Chromium tests via `npm run verify`. Inspected the header and footer against the originals at 1332 × 750 and 1732 × 577 respectively, and checked responsive renders at 320, 390, 768, and 1440 CSS pixels. Verified local fonts, relative links under a nested static path, reduced motion, and the absence of overflow or failed local requests. The shell uses the shared lockup on Home, retains wider grid gutters at 1732 px, and shows the demo email in the footer. Social destinations remain pending and newsletter signup is outside scope.
 
-- [ ] **04.01 Build the Projects index** (after 02.02 and 02.03). Approve the fictional catalog and render it as a static index with a featured entry, preview metadata, and links to planned detail URLs. Every category has an entry, and the full index is readable with JavaScript disabled.
-- [ ] **04.02 Build Project Details** (after 04.01 and 03.01). Approve the detail composition and implement a directly loadable page for every catalog entry. All Home and Projects links resolve, and each detail page links back to Projects.
+## Phase 04 — Home, Projects and Project Details
+
+- [ ] **04.00 Build Home** (after 03.02 and 03.03). The FORM masthead and selected-work composition follow the Home reference. Selected media has accessible alternatives and fits the viewport samples. Verify featured and index link destinations once Phase 04 is complete. This is the pending Home task previously numbered 03.01.
+- [ ] **04.01 Build the Projects index** (after 03.02 and 03.03). Use the fictional catalog approved for the phase and render it as a static index with a featured entry, preview metadata, and links to planned detail URLs. Every category has an entry, and the full index is readable with JavaScript disabled.
+- [ ] **04.02 Build Project Details** (after 04.01 and 04.00). Use the detail composition approved for the phase and implement a directly loadable page for every catalog entry. All Home and Projects links resolve, and each detail page links back to Projects.
 - [ ] **04.03 Enhance the category filter** (after 04.01). Verify every selection, catalog counts, announced results, retained keyboard focus, and the full index with JavaScript disabled.
 
 ## Phase 05 — About
 
-- [ ] **05.01 Build About** (after 02.02 and 02.03). The introduction, photography, practice figures, and disciplines follow the reference. The approach link reaches the approach content, and navigation to About resolves.
+- [ ] **05.01 Build About** (after 03.02 and 03.03). The introduction, photography, practice figures, and disciplines follow the reference. The approach link reaches the approach content, and navigation to About resolves.
 
 ## Phase 06 — Contact
 
-- [ ] **06.01 Build Contact** (after 02.02 and 02.03). Confirm the location panel treatment. Display the fictional contact details and verify the email and phone link targets, the email action, and navigation to Contact.
+- [ ] **06.01 Build Contact** (after 03.02 and 03.03). Use the location panel treatment approved for the phase. Display the fictional contact details and verify the email and phone link targets, the email action, and navigation to Contact.
 
-## Phase 07 — Footer
+## Phase 07 — Shared layout rollout
 
-- [ ] **07.01 Add the shared footer** (after 03.01, 04.02, 05.01, and 06.01). Confirm secondary content and social destinations. Verify that every page has the reference’s studio mark, grouped content, and thin rule. Footer links resolve and columns reflow at the viewport samples.
+- [ ] **07.01 Verify the shared layout across all pages** (after 03.03, 04.02, 05.01, and 06.01). Verify the shared header and footer on every page, including relative links, current-page state, mobile menu behavior, and footer reflow. Apply any social destinations approved for the phase.
 
 ## Phase 08 — Verification and release readiness
 

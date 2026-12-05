@@ -1,0 +1,112 @@
+.site-footer {
+  padding-block: var(--space-section);
+  font-size: clamp(1rem, 0.75rem + 0.6vw, 1.375rem);
+}
+
+.site-footer__layout {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  gap: var(--space-stack) var(--grid-gap);
+  border-block-start: var(--border-rule);
+  border-color: var(--color-text);
+  padding-block-start: clamp(1.5rem, 3.2vw, 3.5rem);
+}
+
+.site-footer__identity,
+.site-footer__contact,
+.site-footer__copyright {
+  grid-column: 1 / -1;
+}
+
+.site-footer__navigation,
+.site-footer__services {
+  grid-column: span 2;
+}
+
+.site-footer__brand {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.site-footer__wordmark {
+  font-size: clamp(3rem, 1.3rem + 5.5vw, 7.25rem);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.055em;
+}
+
+.site-footer__label {
+  font-size: clamp(0.75rem, 0.65rem + 0.55vw, 1.25rem);
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.site-footer__list {
+  display: grid;
+  gap: 0.5rem;
+  margin-block: 0.9rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer__contact {
+  border-block-start: var(--border-rule);
+  padding-block-start: var(--space-stack);
+  overflow-wrap: anywhere;
+}
+
+.site-footer__contact p {
+  margin-block: 0.9rem 0.5rem;
+}
+
+.site-footer__link {
+  color: var(--color-text);
+}
+
+.site-footer__link:hover,
+.site-footer__brand:hover {
+  color: var(--color-accent);
+}
+
+.site-footer__copyright {
+  align-self: end;
+  font-size: clamp(0.625rem, 0.55rem + 0.35vw, 1rem);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+@media (min-width: 48rem) {
+  .site-footer__identity {
+    grid-column: span 4;
+  }
+}
+
+@media (min-width: 64rem) {
+  .site-footer__identity,
+  .site-footer__contact,
+  .site-footer__copyright {
+    grid-column: span 3;
+  }
+
+  .site-footer__services {
+    grid-column: span 4;
+  }
+
+  .site-footer__contact {
+    border-block-start: 0;
+    border-inline-start: var(--border-rule);
+    padding-block-start: 0;
+    padding-inline-start: var(--space-stack);
+  }
+
+  .site-footer__copyright {
+    margin-block-start: var(--space-stack);
+  }
+}

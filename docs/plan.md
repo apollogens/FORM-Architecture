@@ -1,6 +1,6 @@
 # FORM implementation plan
 
-[Specification](spec.md) defines behavior and acceptance. [Tasks](tasks.md) defines the sequence and approval gate.
+[Specification](spec.md) defines behavior and acceptance. [Tasks](tasks.md) defines phase boundaries and task dependencies. Follow the [phase workflow](../AGENTS.md#phase-workflow) for approval, autonomous execution, and verification.
 
 ## Static architecture
 
@@ -24,6 +24,15 @@ The [reference index](references/README.md) contains the five original files, di
 
 Manrope was designed by Mikhail Sharanda. `public/fonts/manrope-latin.woff2` is the unmodified Latin variable WOFF2 (normal, weights 200–800) served by Google Fonts at revision `v23`. The SIL Open Font License 1.1 and copyright notice accompany the file in `public/fonts/manrope-OFL.txt`. The browser loads the local copy. [Manrope project description](https://github.com/google/fonts/blob/main/ofl/manrope/DESCRIPTION.en_us.html) · [Distributed WOFF2](https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggexSvfedN4.woff2) · [License source](https://github.com/google/fonts/blob/fb629caaa15ad25c051089c98f09cf6c8e30a86b/ofl/manrope/OFL.txt)
 
+## Shared layout
+
+- Copy the semantic `.site-header`, `main#main-content`, and `.site-footer` from `public/index.html` when adding a page. Use `.editorial-grid` and the shared header and footer stylesheets. The footer's inner grid repeats the parent track count to keep the rule and columns inside the page gutters. Align the skip link to the main landmark and set `aria-current="page"` on the matching primary and footer links.
+- At 48 rem and wider, place the compact studio lockup on the left and the primary links on the right. At narrower widths, a native button discloses a single navigation list in the page flow. JavaScript sets `aria-expanded`, closes on Escape, and keeps focus reachable across the breakpoint. The default HTML displays the list when JavaScript is unavailable.
+- Home is live. Projects (`projects/index.html`), About (`about/index.html`), and Contact (`contact/index.html`) are visible pending labels. As each page lands, replace its pending labels with links and adjust paths to keep nested static deployment working. Project detail pages are reached from the Projects index and featured entries.
+- The footer uses an editorial top rule, a large studio lockup, copyright, navigation, three approved disciplines, and the spec's demo email in the divided contact column. Its desktop columns become a stacked layout with paired Navigation and Services columns at narrow widths. Social links await approved destinations. Newsletter signup remains outside the release scope.
+
+Home is the available navigation destination on the foundation page. Add Projects (`projects/index.html`), About (`about/index.html`), and Contact (`contact/index.html`) as their pages land. The project detail pages are reached from the Projects index and featured entries.
+
 ## Tooling and delivery
 
 - Use a Node.js version supported by `package.json` (`^20.19.0`, `^22.13.0`, or `>=24`). Run `npm ci` and `npx playwright install chromium` for a fresh checkout. npm packages are development dependencies, and tooling lives outside `public/`.
@@ -39,5 +48,5 @@ Manrope was designed by Mikhail Sharanda. `public/fonts/manrope-latin.woff2` is 
 | Project Details design and final catalog | Phase 04 |
 | Final imagery and copy | Relevant page phase |
 | Contact location panel and map treatment | Phase 06 |
-| Footer secondary content and social destinations | Phase 07 |
+| Footer social destinations, if approved | Phase 07 |
 | Hosting provider and publication | Phase 08 |

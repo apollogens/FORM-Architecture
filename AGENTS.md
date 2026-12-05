@@ -1,6 +1,12 @@
 # FORM project instructions
 
-Follow the [specification](docs/spec.md), [implementation plan](docs/plan.md), and [task checklist](docs/tasks.md). Verify the current task before updating its status.
+Follow the [specification](docs/spec.md), [implementation plan](docs/plan.md), and [task checklist](docs/tasks.md).
+
+## Phase workflow
+
+- Execute one approved phase per iteration. Complete its related tasks autonomously, make reasonable reversible decisions, and fix discovered issues without intermediate approvals.
+- Run targeted checks during implementation, then complete a phase-wide review and run full verification. Record the results against the task checklist and stop at the phase boundary.
+- Pause during a phase only for a material blocker, conflicting requirements, or a proposed change to an approved design that requires the project owner's decision. Preserve technical constraints and the visual fidelity protocol throughout.
 
 ## Visual fidelity protocol
 
