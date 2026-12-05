@@ -5,18 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>FORM Architecture Studio</title>
     <link rel="icon" href="data:,">
+    <link rel="preload" href="./fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="./styles/base.css">
     <link rel="stylesheet" href="./styles/site-header.css">
     <link rel="stylesheet" href="./styles/site-footer.css">
-    <script type="module" src="./scripts/main.js"></script>
+    <link rel="stylesheet" href="./styles/home.css">
+    <script>
+      document.documentElement.dataset.navigationLoading = '';
+      const finishNavigation = () => delete document.documentElement.dataset.navigationLoading;
+      import('./scripts/main.js').then(finishNavigation, finishNavigation);
+    </script>
   </head>
   <body>
     <header class="editorial-grid site-header">
       <a class="site-header__skip" href="#main-content">Skip to content</a>
-      <a class="site-header__brand" href="./index.html">
-        <span class="site-header__wordmark">FORM</span>
-        <span class="site-header__descriptor">Architecture Studio</span>
-      </a>
+      <a class="site-header__brand site-header__brand--home" href="./index.html" aria-label="FORM Architecture Studio">Architecture studio</a>
       <button class="site-header__toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" data-menu-toggle hidden>Menu</button>
       <nav class="site-header__nav" id="primary-navigation" aria-label="Primary">
         <ul class="site-header__links">
@@ -27,8 +30,42 @@
         </ul>
       </nav>
     </header>
-    <main class="editorial-grid" id="main-content" tabindex="-1">
-      <h1>FORM Architecture Studio</h1>
+    <main class="editorial-grid home-page" id="main-content" tabindex="-1">
+      <h1 class="home-page__masthead">
+        <span class="home-page__accessible-title">FORM Architecture Studio</span>
+        <span class="home-page__wordmark" aria-hidden="true"><span>F</span><span>O</span><span>R</span><span>M</span></span>
+      </h1>
+      <section class="selected-work" aria-labelledby="selected-work-title">
+        <h2 class="selected-work__heading" id="selected-work-title">Selected work</h2>
+        <div class="selected-work__grid">
+          <figure class="selected-work__project selected-work__project--lead">
+            <img class="selected-work__photo"
+              src="./images/courtyard-house-800.webp"
+              srcset="./images/courtyard-house-800.webp 800w, ./images/courtyard-house-1600.webp 1600w"
+              sizes="(min-width: 100rem) 62rem, (min-width: 48rem) 60vw, 92vw"
+              width="800" height="351" fetchpriority="high"
+              alt="Beige brick volume cantilevered over dark glazing, with a concrete courtyard wall and shaded entrance steps">
+            <figcaption class="selected-work__caption">01 — <strong>Courtyard House</strong></figcaption>
+          </figure>
+          <figure class="selected-work__project selected-work__project--companion">
+            <div class="selected-work__studies">
+              <img class="selected-work__photo"
+                src="./images/civic-gallery-400.webp"
+                srcset="./images/civic-gallery-400.webp 400w, ./images/civic-gallery-800.webp 800w"
+                sizes="(min-width: 100rem) 31rem, (min-width: 48rem) 31vw, 92vw"
+                width="400" height="190"
+                alt="Sunlit concrete gallery with a recessed doorway framing a tree and a timber bench along the wall">
+              <img class="selected-work__plan" src="./images/civic-gallery-plan.webp"
+                width="640" height="286"
+                alt="Blue floor plan of Civic Gallery with rooms on both sides of a square central courtyard">
+            </div>
+            <figcaption class="selected-work__caption selected-work__caption--companion">
+              <span>02 — <strong>Civic Gallery</strong></span>
+              <span class="selected-work__pending">View all projects <span aria-hidden="true">→</span><span class="site-nav__status"> (coming soon)</span></span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
     </main>
     <footer class="editorial-grid site-footer">
       <div class="site-footer__layout">

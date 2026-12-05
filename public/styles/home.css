@@ -1,0 +1,161 @@
+.site-header .site-header__brand--home {
+  font-weight: 500;
+}
+
+.home-page {
+  padding-block: clamp(0.7rem, 1.3vw, 1.125rem) var(--space-stack);
+  row-gap: clamp(0.75rem, 1.1vw, 1rem);
+}
+
+.home-page__masthead {
+  container-type: inline-size;
+}
+
+.home-page__accessible-title {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.home-page__wordmark {
+  display: grid;
+  grid-template-columns: 20.6% 25.2% 23.7% 30.5%;
+  grid-template-rows: minmax(0, 1fr);
+  aspect-ratio: 1220 / 212;
+  overflow: clip;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+/* Fit the ink of each Manrope glyph to the reference's wide proportions. */
+.home-page__wordmark > span {
+  font-size: 23.15cqi;
+  transform: translate(var(--glyph-offset), -3.4cqi) scaleX(var(--glyph-width));
+  transform-origin: left top;
+}
+
+.home-page__wordmark > :nth-child(2) { --glyph-offset: -1.05cqi; --glyph-width: 1.51; }
+.home-page__wordmark > :nth-child(3) { --glyph-offset: -2.85cqi; --glyph-width: 1.76; }
+
+/* The rectilinear F and M need custom angles and stem widths. */
+.home-page__wordmark > :is(:first-child, :last-child) {
+  margin-block: 0.25cqi;
+  background-color: currentColor;
+  font-size: 0;
+  transform: none;
+}
+
+.home-page__wordmark > :first-child {
+  margin-inline-end: 0.18cqi;
+  clip-path: polygon(0 0, 100% 0, 100% 19.5%, 22% 19.5%, 22% 42%, 92% 42%, 92% 62.5%, 22% 62.5%, 22% 100%, 0 100%);
+}
+
+.home-page__wordmark > :last-child {
+  clip-path: polygon(0 0, 27.5% 0, 51.3% 78%, 74.7% 0, 100% 0, 100% 100%, 85.3% 100%, 85.3% 19.3%, 60.5% 100%, 41.7% 100%, 14.8% 19.3%, 14.8% 100%, 0 100%);
+}
+
+.selected-work__heading {
+  margin-block-end: 0.75rem;
+  font-size: clamp(1.125rem, 1rem + 0.35vw, 1.375rem);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.selected-work__grid {
+  display: grid;
+  gap: var(--space-stack) min(var(--grid-gap), 1.25rem);
+}
+
+.selected-work__project {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  align-items: start;
+  gap: 0.5rem;
+  min-inline-size: 0;
+  margin: 0;
+}
+
+.selected-work__photo,
+.selected-work__plan {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.selected-work__studies {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.selected-work__studies > .selected-work__photo {
+  filter: saturate(0.7);
+}
+
+.selected-work__plan {
+  inline-size: 75%;
+  justify-self: center;
+}
+
+.selected-work__caption {
+  font-size: clamp(0.875rem, 0.78rem + 0.3vw, 1rem);
+}
+
+.selected-work__caption--companion {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
+}
+
+.selected-work__pending {
+  color: var(--color-accent);
+}
+
+@media (width < 48rem) {
+  [data-navigation-loading] .site-header__nav {
+    display: none;
+  }
+}
+
+@media (min-width: 48rem) {
+  .selected-work__grid {
+    grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+    row-gap: 0.5rem;
+  }
+
+  .selected-work__project {
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+  }
+
+  .selected-work__project--lead { grid-column: span 5; }
+  .selected-work__project--companion { grid-column: span 3; }
+}
+
+@media (min-width: 64rem) {
+  .selected-work__project--lead { grid-column: span 8; }
+  .selected-work__project--companion { grid-column: span 4; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-page__wordmark {
+    animation: home-wordmark-in var(--motion-duration) var(--motion-easing);
+  }
+
+  @keyframes home-wordmark-in {
+    from { opacity: 0.82; }
+  }
+}
+
+@media (forced-colors: active) {
+  .home-page__wordmark > :is(:first-child, :last-child) {
+    background-color: CanvasText;
+    forced-color-adjust: none;
+  }
+}

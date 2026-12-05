@@ -22,7 +22,7 @@ for (const width of [320, 390, 768, 1440]) {
     const response = await page.goto('/');
 
     expect(response.status()).toBe(200);
-    await expect(page.getByRole('main').getByRole('heading', { level: 1 })).toHaveText('FORM Architecture Studio');
+    await expect(page.getByRole('main').getByRole('heading', { level: 1 })).toHaveAccessibleName('FORM Architecture Studio');
     await expect(page.getByRole('main')).toHaveCSS('box-sizing', 'border-box');
     await expect(page.locator('html')).toHaveAttribute('data-js', 'enabled');
     expect(await page.locator('html').evaluate((element) => element.scrollWidth)).toBeLessThanOrEqual(width);

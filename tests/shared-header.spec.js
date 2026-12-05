@@ -30,7 +30,7 @@ test.describe('native navigation', () => {
     await expect(home).toHaveCSS('outline-style', 'solid');
     await page.keyboard.press('Enter');
     await expect(page).toHaveURL(/\/index\.html$/);
-    await expect(page.getByRole('main').getByRole('heading', { level: 1 })).toHaveText('FORM Architecture Studio');
+    await expect(page.getByRole('main').getByRole('heading', { level: 1 })).toHaveAccessibleName('FORM Architecture Studio');
   });
 
   test('mobile navigation and the footer work with JavaScript disabled', async ({ page }) => {

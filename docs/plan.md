@@ -31,7 +31,11 @@ Manrope was designed by Mikhail Sharanda. `public/fonts/manrope-latin.woff2` is 
 - Home is live. Projects (`projects/index.html`), About (`about/index.html`), and Contact (`contact/index.html`) are visible pending labels. As each page lands, replace its pending labels with links and adjust paths to keep nested static deployment working. Project detail pages are reached from the Projects index and featured entries.
 - The footer uses an editorial top rule, a large studio lockup, copyright, navigation, three approved disciplines, and the spec's demo email in the divided contact column. Its desktop columns become a stacked layout with paired Navigation and Services columns at narrow widths. Social links await approved destinations. Newsletter signup remains outside the release scope.
 
-Home is the available navigation destination on the foundation page. Add Projects (`projects/index.html`), About (`about/index.html`), and Contact (`contact/index.html`) as their pages land. The project detail pages are reached from the Projects index and featured entries.
+## Home composition
+
+- The Home header uses the reference's plain studio descriptor and retains the shared navigation and mobile disclosure. The accessible page title accompanies a live, horizontally expanded Manrope wordmark. CSS outlines give the F and M the reference's angular geometry.
+- Selected work uses a stacked layout at narrow widths, 5/3 grid tracks from 48 rem and 8/4 from 64 rem. The large exterior photograph leads. The gallery photograph, drawing, and caption occupy the companion column. Width and height attributes reserve image space, photo variants use `srcset`, and reduced motion suppresses the wordmark entrance.
+- See [image provenance and encoded sizes](home-assets.md). Keep the featured captions and the index callout noninteractive until the corresponding Projects routes are available. Catalog, detail composition, and working project destinations belong to the separate Projects phase.
 
 ## Tooling and delivery
 
@@ -45,7 +49,7 @@ Home is the available navigation destination on the foundation page. Add Project
 | Decision | Resolve in |
 | --- | --- |
 | Page-specific responsive compositions | Phases 02–07 as the shared shell, pages, and footer are built |
-| Project Details design and final catalog | Phase 04 |
+| Project Details design and final catalog | Projects phase |
 | Final imagery and copy | Relevant page phase |
 | Contact location panel and map treatment | Phase 06 |
 | Footer social destinations, if approved | Phase 07 |

@@ -29,10 +29,14 @@ Start each phase after approval of its scope and completion of its dependencies.
 
 Phase verification passed with ESLint and nine Chromium tests via `npm run verify`. Inspected the header and footer against the originals at 1332 × 750 and 1732 × 577 respectively, and checked responsive renders at 320, 390, 768, and 1440 CSS pixels. Verified local fonts, relative links under a nested static path, reduced motion, and the absence of overflow or failed local requests. The shell uses the shared lockup on Home, retains wider grid gutters at 1732 px, and shows the demo email in the footer. Social destinations remain pending and newsletter signup is outside scope.
 
-## Phase 04 — Home, Projects and Project Details
+## Phase 04 — Home
 
-- [ ] **04.00 Build Home** (after 03.02 and 03.03). The FORM masthead and selected-work composition follow the Home reference. Selected media has accessible alternatives and fits the viewport samples. Verify featured and index link destinations once Phase 04 is complete. This is the pending Home task previously numbered 03.01.
-- [ ] **04.01 Build the Projects index** (after 03.02 and 03.03). Use the fictional catalog approved for the phase and render it as a static index with a featured entry, preview metadata, and links to planned detail URLs. Every category has an entry, and the full index is readable with JavaScript disabled.
+- [x] **04.00 Build Home** (after 03.02 and 03.03). The FORM masthead, Home header variant, and selected-work composition follow the Home reference. The three illustrations load as responsive local WebP assets with accessible alternatives. Connect featured entries and the index callout when their destinations are built.
+
+Compared the 1332 × 750 Chromium render with the original and inspected responsive renders at 320, 390, 768, 1024, and 1440 CSS pixels. Verified the nested static deployment, image decoding, reduced motion, forced colors, and mobile navigation fallback. Measured zero initial layout shift across the six sampled widths in the local run. `npm run verify` passed all 12 Chromium tests and ESLint.
+
+## Projects and Project Details — separate phase pending approval
+- [ ] **04.01 Build the Projects index** (after 04.00). Use the fictional catalog approved for the phase and render it as a static index with a featured entry, preview metadata, and links to planned detail URLs. Every category has an entry, and the full index is readable with JavaScript disabled.
 - [ ] **04.02 Build Project Details** (after 04.01 and 04.00). Use the detail composition approved for the phase and implement a directly loadable page for every catalog entry. All Home and Projects links resolve, and each detail page links back to Projects.
 - [ ] **04.03 Enhance the category filter** (after 04.01). Verify every selection, catalog counts, announced results, retained keyboard focus, and the full index with JavaScript disabled.
 
