@@ -1,9 +1,10 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Riverside Pavilion — FORM Architecture Studio</title>
+    <meta name="description" content="Explore Riverside Pavilion, a 2023 architecture project with a shaded opening that frames the riverside embankment.">
     <link rel="icon" href="data:,">
     <link rel="preload" href="../../fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../../styles/base.css">
@@ -11,9 +12,14 @@
     <link rel="stylesheet" href="../../styles/site-footer.css">
     <link rel="stylesheet" href="../../styles/projects.css">
     <script>
-      document.documentElement.dataset.navigationLoading = '';
-      const finishNavigation = () => delete document.documentElement.dataset.navigationLoading;
-      import('../../scripts/main.js').then(finishNavigation, finishNavigation);
+      const root = document.documentElement;
+      root.dataset.navigationLoading = '';
+      const showNativeNavigation = () => delete root.dataset.navigationLoading;
+      const fallback = setTimeout(showNativeNavigation, 2000);
+      import('../../scripts/site-navigation.js').then(({ enhanceNavigation }) => enhanceNavigation()).catch(showNativeNavigation).finally(() => {
+        clearTimeout(fallback);
+        showNativeNavigation();
+      });
     </script>
   </head>
   <body>
@@ -47,7 +53,9 @@
           </div>
         </header>
         <div class="project-detail__photo project-detail__photo--compact">
-          <img src="../../images/riverside-pavilion.webp" width="291" height="166" fetchpriority="high" alt="Angular concrete pavilion with tree shadows across a pale wall">
+          <img src="../../images/riverside-pavilion-detail-480.webp"
+            srcset="../../images/riverside-pavilion-detail-480.webp 480w, ../../images/riverside-pavilion-detail-768.webp 768w, ../../images/riverside-pavilion-detail-1440.webp 1440w"
+            sizes="(min-width: 48rem) 43rem, 92vw" width="480" height="274" fetchpriority="high" alt="Angular concrete pavilion with tree shadows across a pale wall">
         </div>
       </article>
     </main>

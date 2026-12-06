@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { tabKey } from './keyboard.js';
 
 const catalog = [
   ['Courtyard House', 'courtyard-house', 'Architecture', '2024'],
@@ -8,7 +9,7 @@ const catalog = [
   ['Garden Walk', 'garden-walk', 'Urban Design', '2021'],
 ];
 
-test('project filters preserve order and focus, expose selection, and announce the displayed count', async ({ page }) => {
+test('project filters preserve order and focus, expose selection, and announce the displayed count', async ({ page, browserName }) => {
   await page.goto('/projects/');
   const filters = page.getByRole('group', { name: 'Filter by category' });
   const results = page.locator('#project-list');
@@ -27,7 +28,7 @@ test('project filters preserve order and focus, expose selection, and announce t
     const button = filters.getByRole('button', { name: `${label} ${count}` });
     if (label === 'Architecture') {
       await all.focus();
-      await page.keyboard.press('Tab');
+      await page.keyboard.press(tabKey(browserName));
       await expect(button).toBeFocused();
       await page.keyboard.press('Space');
       await expect(button).toHaveCSS('outline-style', 'solid');
@@ -107,3 +108,30 @@ test('the reference viewport aligns the filter rail, feature, and preview row', 
   expect(Math.abs(left.y - right.y)).toBeLessThanOrEqual(1);
   expect(Math.abs(right.x - 822)).toBeLessThanOrEqual(2);
 });
+
+for (const width of [390, 1332]) {
+  test(`the catalog stays in place while filters load at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    let releaseModule;
+    const pending = new Promise((resolve) => { releaseModule = resolve; });
+    await page.route('**/scripts/project-filters.js', async (route) => {
+      await pending;
+      await route.continue();
+    });
+
+    try {
+      await page.goto('/projects/', { waitUntil: 'commit' });
+      await page.locator('html').evaluate((element) => element.ownerDocument.fonts.load('700 16px Manrope'));
+      const filters = page.getByRole('group', { name: 'Filter by category' });
+      const entry = page.locator('#project-list').getByRole('listitem').first();
+      await expect(entry).toBeVisible();
+      await expect(filters).toBeHidden();
+      const before = await entry.boundingBox();
+      releaseModule();
+      await expect(filters).toBeVisible();
+      expect(await entry.boundingBox()).toEqual(before);
+    } finally {
+      releaseModule();
+    }
+  });
+}

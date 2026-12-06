@@ -16,6 +16,7 @@ if (filters && list && status) {
     button.querySelector('[data-count]').textContent = String(count).padStart(2, '0');
 
     button.addEventListener('click', () => {
+      button.focus({ preventScroll: true });
       if (button.getAttribute('aria-pressed') === 'true') return;
 
       for (const option of buttons) {

@@ -1,9 +1,10 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Civic Gallery — FORM Architecture Studio</title>
+    <meta name="description" content="Explore Civic Gallery, a 2023 interiors project with concrete gallery rooms, deep openings and a quiet central courtyard.">
     <link rel="icon" href="data:,">
     <link rel="preload" href="../../fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../../styles/base.css">
@@ -11,9 +12,14 @@
     <link rel="stylesheet" href="../../styles/site-footer.css">
     <link rel="stylesheet" href="../../styles/projects.css">
     <script>
-      document.documentElement.dataset.navigationLoading = '';
-      const finishNavigation = () => delete document.documentElement.dataset.navigationLoading;
-      import('../../scripts/main.js').then(finishNavigation, finishNavigation);
+      const root = document.documentElement;
+      root.dataset.navigationLoading = '';
+      const showNativeNavigation = () => delete root.dataset.navigationLoading;
+      const fallback = setTimeout(showNativeNavigation, 2000);
+      import('../../scripts/site-navigation.js').then(({ enhanceNavigation }) => enhanceNavigation()).catch(showNativeNavigation).finally(() => {
+        clearTimeout(fallback);
+        showNativeNavigation();
+      });
     </script>
   </head>
   <body>
@@ -47,7 +53,9 @@
           </div>
         </header>
         <div class="project-detail__photo project-detail__photo--compact">
-          <img src="../../images/civic-gallery-preview.webp" width="359" height="166" fetchpriority="high" alt="Angled sunlight crossing a concrete gallery with a recessed doorway and timber bench">
+          <img src="../../images/civic-gallery-detail-480.webp"
+            srcset="../../images/civic-gallery-detail-480.webp 480w, ../../images/civic-gallery-detail-768.webp 768w, ../../images/civic-gallery-detail-1440.webp 1440w"
+            sizes="(min-width: 70rem) 43rem, (min-width: 48rem) 61vw, 92vw" width="480" height="222" fetchpriority="high" alt="Angled sunlight crossing a concrete gallery with a recessed doorway and timber bench">
         </div>
         <figure class="project-detail__drawing">
           <img src="../../images/civic-gallery-plan.webp" width="291" height="133" loading="lazy" decoding="async" alt="Blue plan with gallery rooms on either side of a square central courtyard">

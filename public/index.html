@@ -1,9 +1,10 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>FORM Architecture Studio</title>
+    <meta name="description" content="FORM is a fictional architecture studio based in Paris, France. Explore selected work in architecture, interiors and urban design.">
     <link rel="icon" href="data:,">
     <link rel="preload" href="./fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="./styles/base.css">
@@ -11,9 +12,14 @@
     <link rel="stylesheet" href="./styles/site-footer.css">
     <link rel="stylesheet" href="./styles/home.css">
     <script>
-      document.documentElement.dataset.navigationLoading = '';
-      const finishNavigation = () => delete document.documentElement.dataset.navigationLoading;
-      import('./scripts/main.js').then(finishNavigation, finishNavigation);
+      const root = document.documentElement;
+      root.dataset.navigationLoading = '';
+      const showNativeNavigation = () => delete root.dataset.navigationLoading;
+      const fallback = setTimeout(showNativeNavigation, 2000);
+      import('./scripts/site-navigation.js').then(({ enhanceNavigation }) => enhanceNavigation()).catch(showNativeNavigation).finally(() => {
+        clearTimeout(fallback);
+        showNativeNavigation();
+      });
     </script>
   </head>
   <body>

@@ -45,10 +45,19 @@
   gap: var(--space-stack);
 }
 
-.project-filters:not([hidden]) {
+.project-filters {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: var(--grid-gap);
+}
+
+.project-filters[hidden] {
+  visibility: hidden;
+}
+
+.project-filters [data-count] {
+  min-inline-size: 2ch;
+  text-align: end;
 }
 
 .project-filters__button,
@@ -103,36 +112,53 @@
   list-style: none;
 }
 
-.project-preview__link {
+.project-preview__layout {
+  position: relative;
   display: grid;
   block-size: 100%;
   color: var(--color-text);
-  text-decoration: none;
 }
 
-.project-preview--featured .project-preview__link {
+.project-preview--featured .project-preview__layout {
   background: var(--featured-color);
   color: var(--color-background);
 }
 
-.project-preview__link:hover .project-preview__title {
+.project-preview__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.project-preview__link::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+
+.project-preview__link:hover {
+  color: inherit;
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.13em;
 }
 
 .project-preview__link:focus-visible {
-  outline-color: var(--color-text);
+  outline: none;
 }
 
-.project-preview__link img,
+.project-preview__link:focus-visible::after {
+  outline: var(--focus-width) solid var(--color-text);
+  outline-offset: 0.25rem;
+}
+
+.project-preview__layout img,
 .project-detail img {
   display: block;
   inline-size: 100%;
   block-size: auto;
 }
 
-.project-preview__link img {
+.project-preview__layout img {
   aspect-ratio: 2 / 1;
   object-fit: cover;
 }
@@ -287,17 +313,17 @@
     display: initial;
   }
 
-  .project-filters:not([hidden]) {
+  .project-filters {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem 1.5rem;
   }
 
-  .project-preview__link {
+  .project-preview__layout {
     grid-template-columns: minmax(0, 64fr) minmax(0, 36fr);
   }
 
-  .project-preview__link img {
+  .project-preview__layout img {
     block-size: 100%;
   }
 
@@ -305,7 +331,7 @@
     padding: 0.8rem 0.5rem 1rem 1.25rem;
   }
 
-  .project-preview--featured .project-preview__link {
+  .project-preview--featured .project-preview__layout {
     grid-template-columns: minmax(0, 62.75fr) minmax(0, 37.25fr);
   }
 
@@ -364,15 +390,12 @@
   }
 
   .projects-catalog {
+    grid-template-columns: minmax(8.5rem, 13.6%) minmax(0, 1fr);
     margin-inline: 0.25rem -0.25rem;
     column-gap: clamp(1.25rem, 2.5vw, 2.25rem);
   }
 
-  .projects-catalog:has(.project-filters:not([hidden])) {
-    grid-template-columns: minmax(8.5rem, 13.6%) minmax(0, 1fr);
-  }
-
-  .project-filters:not([hidden]) {
+  .project-filters {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
@@ -396,23 +419,23 @@
     grid-column: span 2;
   }
 
-  .project-list:not([data-filtered]) > :nth-child(2) .project-preview__link {
+  .project-list:not([data-filtered]) > :nth-child(2) .project-preview__layout {
     grid-template-columns: minmax(0, 65.5fr) minmax(0, 34.5fr);
   }
 
-  .project-list:not([data-filtered]) > :nth-child(3) .project-preview__link {
+  .project-list:not([data-filtered]) > :nth-child(3) .project-preview__layout {
     grid-template-columns: minmax(0, 62fr) minmax(0, 38fr);
   }
 
-  .project-list:not([data-filtered]) > :nth-child(4) .project-preview__link {
+  .project-list:not([data-filtered]) > :nth-child(4) .project-preview__layout {
     grid-template-columns: minmax(0, 68fr) minmax(0, 32fr);
   }
 
-  .project-list:not([data-filtered]) > :nth-child(5) .project-preview__link {
+  .project-list:not([data-filtered]) > :nth-child(5) .project-preview__layout {
     grid-template-columns: minmax(0, 66.3fr) minmax(0, 33.7fr);
   }
 
-  .project-preview__link img {
+  .project-preview__layout img {
     block-size: clamp(8.75rem, 12.46vw, 12rem);
     aspect-ratio: auto;
   }
@@ -447,6 +470,16 @@
   }
 }
 
+@media (scripting: none) {
+  .projects-catalog {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .project-filters[hidden] {
+    display: none;
+  }
+}
+
 @media (64rem <= width < 75rem) {
   .project-preview__info {
     padding-inline-start: 0.65rem;
@@ -462,6 +495,10 @@
 @media (forced-colors: active) {
   .project-filters__button[aria-pressed='true'] {
     border-block-end-color: Highlight;
+  }
+
+  .project-preview__link:focus-visible::after {
+    outline-color: CanvasText;
   }
 
   .project-arrow {

@@ -1,9 +1,10 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Projects — FORM Architecture Studio</title>
+    <meta name="description" content="Browse FORM’s selected architecture, interiors and urban design projects, from Courtyard House to Garden Walk.">
     <link rel="icon" href="data:,">
     <link rel="preload" href="../fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../styles/base.css">
@@ -11,9 +12,14 @@
     <link rel="stylesheet" href="../styles/site-footer.css">
     <link rel="stylesheet" href="../styles/projects.css">
     <script>
-      document.documentElement.dataset.navigationLoading = '';
-      const finishNavigation = () => delete document.documentElement.dataset.navigationLoading;
-      import('../scripts/main.js').then(finishNavigation, finishNavigation);
+      const root = document.documentElement;
+      root.dataset.navigationLoading = '';
+      const showNativeNavigation = () => delete root.dataset.navigationLoading;
+      const fallback = setTimeout(showNativeNavigation, 2000);
+      import('../scripts/site-navigation.js').then(({ enhanceNavigation }) => enhanceNavigation()).catch(showNativeNavigation).finally(() => {
+        clearTimeout(fallback);
+        showNativeNavigation();
+      });
     </script>
     <script type="module" src="../scripts/project-filters.js"></script>
   </head>
@@ -55,56 +61,57 @@
           </button>
         </div>
         <p class="project-filters__status" role="status" data-project-status></p>
+        <!-- The list role preserves semantics in Safari when CSS removes markers. -->
         <ol class="project-list" id="project-list" role="list">
           <li class="project-preview project-preview--featured" data-project-category="architecture">
-            <a class="project-preview__link" href="./courtyard-house/index.html" aria-labelledby="courtyard-house">
+            <div class="project-preview__layout">
               <img src="../images/courtyard-house-feature.webp" width="655" height="249" fetchpriority="high" alt="Cantilevered beige brick house above dark glazing and a concrete courtyard wall">
               <div class="project-preview__info">
                 <p class="project-preview__metadata"><span aria-hidden="true">01</span> <time datetime="2024">2024</time></p>
-                <h2 class="project-preview__title" id="courtyard-house">Courtyard House</h2>
+                <h2 class="project-preview__title"><a class="project-preview__link" href="./courtyard-house/index.html">Courtyard House</a></h2>
                 <p class="project-preview__category">Architecture<span class="project-arrow" aria-hidden="true"></span></p>
               </div>
-            </a>
+            </div>
           </li>
           <li class="project-preview" data-project-category="interiors">
-            <a class="project-preview__link" href="./civic-gallery/index.html" aria-labelledby="civic-gallery">
+            <div class="project-preview__layout">
               <img src="../images/civic-gallery-preview.webp" width="359" height="166" loading="lazy" decoding="async" alt="Angled sunlight crossing a concrete gallery with a recessed doorway and timber bench">
               <div class="project-preview__info">
                 <p class="project-preview__metadata"><span aria-hidden="true">02</span> <time datetime="2023">2023</time></p>
-                <h2 class="project-preview__title" id="civic-gallery">Civic Gallery</h2>
+                <h2 class="project-preview__title"><a class="project-preview__link" href="./civic-gallery/index.html">Civic Gallery</a></h2>
                 <p class="project-preview__category">Interiors<span class="project-arrow" aria-hidden="true"></span></p>
               </div>
-            </a>
+            </div>
           </li>
           <li class="project-preview" data-project-category="architecture">
-            <a class="project-preview__link" href="./riverside-pavilion/index.html" aria-labelledby="riverside-pavilion">
+            <div class="project-preview__layout">
               <img src="../images/riverside-pavilion.webp" width="291" height="166" loading="lazy" decoding="async" alt="Angular concrete pavilion with tree shadows across a pale wall">
               <div class="project-preview__info">
                 <p class="project-preview__metadata"><span aria-hidden="true">03</span> <time datetime="2023">2023</time></p>
-                <h2 class="project-preview__title" id="riverside-pavilion">Riverside Pavilion</h2>
+                <h2 class="project-preview__title"><a class="project-preview__link" href="./riverside-pavilion/index.html">Riverside Pavilion</a></h2>
                 <p class="project-preview__category">Architecture<span class="project-arrow" aria-hidden="true"></span></p>
               </div>
-            </a>
+            </div>
           </li>
           <li class="project-preview" data-project-category="urban-design">
-            <a class="project-preview__link" href="./timber-exchange/index.html" aria-labelledby="timber-exchange">
-              <img src="../images/timber-exchange-480.webp" srcset="../images/timber-exchange-480.webp 480w, ../images/timber-exchange-1200.webp 1200w" sizes="(min-width: 64rem) 28vw, (min-width: 48rem) 55vw, 92vw" width="480" height="240" loading="lazy" decoding="async" alt="Blond timber fins along a market hall facing a paved public courtyard">
+            <div class="project-preview__layout">
+              <img src="../images/timber-exchange-480.webp" srcset="../images/timber-exchange-480.webp 480w, ../images/timber-exchange-768.webp 768w, ../images/timber-exchange-1200.webp 1200w" sizes="auto, (min-width: 64rem) 28vw, (min-width: 48rem) 59vw, 92vw" width="480" height="240" loading="lazy" decoding="async" alt="Blond timber fins along a market hall facing a paved public courtyard">
               <div class="project-preview__info">
                 <p class="project-preview__metadata"><span aria-hidden="true">04</span> <time datetime="2022">2022</time></p>
-                <h2 class="project-preview__title" id="timber-exchange">Timber Exchange</h2>
+                <h2 class="project-preview__title"><a class="project-preview__link" href="./timber-exchange/index.html">Timber Exchange</a></h2>
                 <p class="project-preview__category">Urban Design<span class="project-arrow" aria-hidden="true"></span></p>
               </div>
-            </a>
+            </div>
           </li>
           <li class="project-preview" data-project-category="urban-design">
-            <a class="project-preview__link" href="./garden-walk/index.html" aria-labelledby="garden-walk">
-              <img src="../images/garden-walk-480.webp" srcset="../images/garden-walk-480.webp 480w, ../images/garden-walk-1200.webp 1200w" sizes="(min-width: 64rem) 28vw, (min-width: 48rem) 55vw, 92vw" width="480" height="240" loading="lazy" decoding="async" alt="Stone garden path between a pale wall and a shaded border of grasses">
+            <div class="project-preview__layout">
+              <img src="../images/garden-walk-480.webp" srcset="../images/garden-walk-480.webp 480w, ../images/garden-walk-768.webp 768w, ../images/garden-walk-1200.webp 1200w" sizes="auto, (min-width: 64rem) 28vw, (min-width: 48rem) 59vw, 92vw" width="480" height="240" loading="lazy" decoding="async" alt="Stone garden path between a pale wall and a shaded border of grasses">
               <div class="project-preview__info">
                 <p class="project-preview__metadata"><span aria-hidden="true">05</span> <time datetime="2021">2021</time></p>
-                <h2 class="project-preview__title" id="garden-walk">Garden Walk</h2>
+                <h2 class="project-preview__title"><a class="project-preview__link" href="./garden-walk/index.html">Garden Walk</a></h2>
                 <p class="project-preview__category">Urban Design<span class="project-arrow" aria-hidden="true"></span></p>
               </div>
-            </a>
+            </div>
           </li>
         </ol>
       </section>

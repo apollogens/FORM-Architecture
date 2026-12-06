@@ -55,9 +55,9 @@ Phase verification passed with ESLint and nine Chromium tests via `npm run verif
 - **Visual review:** Compared both pages with the originals at 1332 × 750. About retains the full-bleed photograph and the three-part figures row. Contact retains the ruled contact block and separate rounded map panel. Differences include letter contours, a flat background, the approved fictional contact values, and the independently rendered street map with the public landmark. Smaller layouts stack the media and content. See [studio media provenance](studio-assets.md).
 - **Verification:** ESLint and all 19 Chromium tests passed via `npm run verify`. Checked all nine routes under a nested static URL at 320, 390, 767, 768, 1024, 1332, and 1440 CSS pixels. Verified local assets, visible keyboard focus, active navigation, native fragment links, forced colors, reduced motion, and direct access without JavaScript. Contact made no automatic requests to external map services.
 
-## Phase 07 — Shared layout review
+## Phase 07 — Final quality audit
 
-- [ ] **07.01 Verify the shared layout across all pages** (after 05.02 and 06.03). Review the shared header and footer against their approved references, including responsive reflow and mobile menu behavior. Apply any social destinations approved for the phase.
+- [x] **07.01 Audit and verify the site** (after 05.02 and 06.03). Compared all five references, reviewed all nine routes, corrected confirmed defects, and checked a clean install and nested static deployment. The [final quality audit](quality-audit.md) records browser and accessibility results, measured performance, asset changes, and remaining limitations.
 
 ## Phase 08 — Verification and release readiness
 

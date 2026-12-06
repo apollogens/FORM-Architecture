@@ -1,7 +1,13 @@
-const button = document.querySelector('[data-menu-toggle]');
-const navigation = document.getElementById('primary-navigation');
+export async function enhanceNavigation() {
+  if (document.readyState === 'loading') {
+    await new Promise((resolve) => document.addEventListener('DOMContentLoaded', resolve, { once: true }));
+  }
+  if (!document.documentElement.hasAttribute('data-navigation-loading')) return;
 
-if (button && navigation) {
+  const button = document.querySelector('[data-menu-toggle]');
+  const navigation = document.getElementById('primary-navigation');
+  if (!button || !navigation) return;
+
   const desktop = document.defaultView.matchMedia('(min-width: 48rem)');
 
   function closeMenu() {
@@ -43,4 +49,5 @@ if (button && navigation) {
 
   desktop.addEventListener('change', updateLayout);
   updateLayout();
+  document.documentElement.dataset.js = 'enabled';
 }

@@ -1,20 +1,21 @@
 import { expect, test } from '@playwright/test';
+import { tabKey } from './keyboard.js';
 
 test.describe('native navigation', () => {
   test.use({ javaScriptEnabled: false });
 
-  test('keyboard users can skip the header and reach the main landmark', async ({ page }) => {
+  test('keyboard users can skip the header and reach the main landmark', async ({ page, browserName }) => {
     await page.goto('/');
 
     const skipLink = page.getByRole('link', { name: 'Skip to content' });
-    await page.keyboard.press('Tab');
+    await page.keyboard.press(tabKey(browserName));
     await expect(skipLink).toBeFocused();
     await expect(skipLink).toHaveCSS('outline-style', 'solid');
     await page.keyboard.press('Enter');
     await expect(page.getByRole('main')).toBeFocused();
   });
 
-  test('the header links to Home and identifies the current page', async ({ page }) => {
+  test('the header links to Home and identifies the current page', async ({ page, browserName }) => {
     await page.goto('/');
 
     const header = page.getByRole('banner');
@@ -22,10 +23,10 @@ test.describe('native navigation', () => {
     const home = navigation.getByRole('link', { name: 'Home', exact: true });
     await expect(home).toHaveAttribute('aria-current', 'page');
 
-    await page.keyboard.press('Tab');
-    await page.keyboard.press('Tab');
+    await page.keyboard.press(tabKey(browserName));
+    await page.keyboard.press(tabKey(browserName));
     await expect(header.getByRole('link', { name: /FORM Architecture Studio/i })).toBeFocused();
-    await page.keyboard.press('Tab');
+    await page.keyboard.press(tabKey(browserName));
     await expect(home).toBeFocused();
     await expect(home).toHaveCSS('outline-style', 'solid');
     await page.keyboard.press('Enter');
@@ -52,7 +53,7 @@ test.describe('native navigation', () => {
   });
 });
 
-test('mobile menu opens by keyboard, closes with Escape, and restores focus', async ({ page }) => {
+test('mobile menu opens by keyboard, closes with Escape, and restores focus', async ({ page, browserName }) => {
   await page.setViewportSize({ width: 390, height: 800 });
   await page.goto('/');
 
@@ -60,14 +61,14 @@ test('mobile menu opens by keyboard, closes with Escape, and restores focus', as
   const navigation = page.getByRole('navigation', { name: 'Primary' });
   await expect(menu).toHaveAttribute('aria-expanded', 'false');
   await expect(navigation).toBeHidden();
-  await page.keyboard.press('Tab');
-  await page.keyboard.press('Tab');
-  await page.keyboard.press('Tab');
+  await page.keyboard.press(tabKey(browserName));
+  await page.keyboard.press(tabKey(browserName));
+  await page.keyboard.press(tabKey(browserName));
   await expect(menu).toBeFocused();
   await page.keyboard.press('Space');
   await expect(menu).toHaveAttribute('aria-expanded', 'true');
   await expect(menu).toHaveCSS('outline-style', 'solid');
-  await page.keyboard.press('Tab');
+  await page.keyboard.press(tabKey(browserName));
   await expect(navigation.getByRole('link', { name: 'Home', exact: true })).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(navigation).toBeHidden();
@@ -97,4 +98,34 @@ test('switching between desktop and mobile keeps keyboard focus reachable', asyn
   await page.setViewportSize({ width: 768, height: 800 });
   await expect(home).toBeFocused();
   await expect(menu).toBeHidden();
+});
+
+test('a stalled mobile navigation script restores the native links and leaves them available', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.clock.install();
+  let releaseModule;
+  const pending = new Promise((resolve) => { releaseModule = resolve; });
+  await page.route('**/scripts/site-navigation.js', async (route) => {
+    await pending;
+    await route.continue();
+  });
+
+  try {
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    const html = page.locator('html');
+    const nav = page.getByRole('navigation', { name: 'Primary' });
+    await expect(html).toHaveAttribute('data-navigation-loading', '');
+    await expect(nav).toBeHidden();
+
+    await page.clock.fastForward(2000);
+    await expect(nav.getByRole('link', { name: 'Projects' })).toBeVisible();
+    const moduleResponse = page.waitForResponse('**/scripts/site-navigation.js');
+    releaseModule();
+    await (await moduleResponse).finished();
+    await expect(page.getByRole('button', { name: 'Menu' })).toBeHidden();
+    await nav.getByRole('link', { name: 'Projects' }).click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Projects');
+  } finally {
+    releaseModule();
+  }
 });
