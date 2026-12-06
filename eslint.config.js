@@ -2,7 +2,7 @@ import js from '@eslint/js';
 import { defineConfig, globalIgnores } from 'eslint/config';
 
 export default defineConfig([
-  globalIgnores(['playwright-report/', 'test-results/']),
+  globalIgnores(['.playwright/', 'playwright-report/', 'test-results/']),
   js.configs.recommended,
   {
     files: ['public/scripts/**/*.js'],

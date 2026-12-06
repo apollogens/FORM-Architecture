@@ -59,7 +59,10 @@ Phase verification passed with ESLint and nine Chromium tests via `npm run verif
 
 - [x] **07.01 Audit and verify the site** (after 05.02 and 06.03). Compared all five references, reviewed all nine routes, corrected confirmed defects, and checked a clean install and nested static deployment. The [final quality audit](quality-audit.md) records browser and accessibility results, measured performance, asset changes, and remaining limitations.
 
-## Phase 08 — Verification and release readiness
+## Phase 08 — Portfolio release candidate
 
-- [ ] **08.01 Verify site acceptance** (after 05.03 and 07.01). Run lint and Chromium coverage. Review all page types at the three viewport samples, exercise keyboard and no-JavaScript flows, and compare the five reference compositions. Record results against the specification and rerun checks after fixes.
-- [ ] **08.02 Verify the static release** (after 08.01). Serve only `public/` at a nested path and verify direct routes, links, and assets. Record the publishing decision and deploy to the approved host if publication is authorized.
+- [x] **08.01 Prepare the portfolio repository** (after 07.01). Set the candidate version to 1.0.0. Added the [portfolio README](../README.md), three browser captures, and [release notes and suggested repository metadata](release-notes.md). Removed unused directory placeholders and generated review materials. Preserved the five approved references, tests, audit findings, and license and provenance records.
+- [x] **08.02 Verify the static release candidate** (after 08.01). A clean `npm ci` and `npm run verify` passed with 25 Chromium and 25 WebKit tests. Checked the 41 production files, documentation links, and the nine directory and explicit HTML routes under a repository subpath with and without JavaScript. Validated the GitHub Actions workflow locally. It uploads only `public/` after verification on a manual publication run from the default branch.
+- [x] **08.03 Refine the portfolio presentation** (after 08.02). The README pairs a cover and six browser captures with engineering decisions, audit evidence, and a contribution and AI disclosure. Recorded a 26-second browser walkthrough and prepared a GitHub social preview. The [release notes](release-notes.md#portfolio-media) document capture settings. Portfolio media stays outside `public/`.
+
+The candidate is prepared for GitHub Pages. Hosted workflow execution, publication, and tagging await the repository owner's approval.
