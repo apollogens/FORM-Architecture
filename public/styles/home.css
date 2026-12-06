@@ -1,10 +1,15 @@
-.site-header .site-header__brand--home {
+.site-header--home,
+.home-page {
+  --layout-gutter: clamp(1rem, 4.25vw, 3.5rem);
+}
+
+.site-header--home .site-header__brand {
   font-weight: 500;
 }
 
 .home-page {
   padding-block: clamp(0.7rem, 1.3vw, 1.125rem) var(--space-stack);
-  row-gap: clamp(0.75rem, 1.1vw, 1rem);
+  row-gap: clamp(0.75rem, 1.3vw, 1.125rem);
 }
 
 .home-page__masthead {
@@ -22,41 +27,60 @@
 
 .home-page__wordmark {
   display: grid;
-  grid-template-columns: 20.6% 25.2% 23.7% 30.5%;
-  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: 20.6% 25.15% 23.77% 30.48%;
   aspect-ratio: 1220 / 212;
-  overflow: clip;
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: 0;
-  white-space: nowrap;
-}
-
-/* Fit the ink of each Manrope glyph to the reference's wide proportions. */
-.home-page__wordmark > span {
-  font-size: 23.15cqi;
-  transform: translate(var(--glyph-offset), -3.4cqi) scaleX(var(--glyph-width));
-  transform-origin: left top;
-}
-
-.home-page__wordmark > :nth-child(2) { --glyph-offset: -1.05cqi; --glyph-width: 1.51; }
-.home-page__wordmark > :nth-child(3) { --glyph-offset: -2.85cqi; --glyph-width: 1.76; }
-
-/* The rectilinear F and M need custom angles and stem widths. */
-.home-page__wordmark > :is(:first-child, :last-child) {
-  margin-block: 0.25cqi;
-  background-color: currentColor;
   font-size: 0;
-  transform: none;
+}
+
+/* Draw the four letterforms relative to the masthead's width. */
+.home-page__wordmark > :not(:nth-child(2)) {
+  margin-block: 0.25cqi;
+}
+
+.home-page__wordmark > :is(:first-child, :last-child),
+.home-page__wordmark > :nth-child(3)::after {
+  background-color: currentColor;
 }
 
 .home-page__wordmark > :first-child {
-  margin-inline-end: 0.18cqi;
-  clip-path: polygon(0 0, 100% 0, 100% 19.5%, 22% 19.5%, 22% 42%, 92% 42%, 92% 62.5%, 22% 62.5%, 22% 100%, 0 100%);
+  margin-inline-end: 0.16cqi;
+  clip-path: polygon(0 0, 100% 0, 100% 19.5%, 21.7% 19.5%, 21.7% 41.5%, 91.5% 41.5%, 91.5% 62.3%, 21.7% 62.3%, 21.7% 100%, 0 100%);
+}
+
+.home-page__wordmark > :nth-child(2) {
+  margin-inline-end: 0.82cqi;
+  border: solid currentColor;
+  border-width: 3.48cqi 4.82cqi;
+  border-radius: 48% / 49%;
+}
+
+.home-page__wordmark > :nth-child(3) {
+  position: relative;
+  margin-inline-end: 0.9cqi;
+}
+
+.home-page__wordmark > :nth-child(3)::before,
+.home-page__wordmark > :nth-child(3)::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+
+.home-page__wordmark > :nth-child(3)::before {
+  inset-inline-start: 18%;
+  inset-inline-end: 0.41cqi;
+  block-size: 63%;
+  border: solid currentColor;
+  border-width: 3.28cqi 4.85cqi 3.36cqi 0;
+  border-radius: 0 7.4cqi 7.4cqi 0 / 0 50% 50% 0;
+}
+
+.home-page__wordmark > :nth-child(3)::after {
+  clip-path: polygon(0 0, 20% 0, 20% 61%, 69% 61%, 100% 100%, 73% 100%, 45.5% 63%, 20% 63%, 20% 100%, 0 100%);
 }
 
 .home-page__wordmark > :last-child {
-  clip-path: polygon(0 0, 27.5% 0, 51.3% 78%, 74.7% 0, 100% 0, 100% 100%, 85.3% 100%, 85.3% 19.3%, 60.5% 100%, 41.7% 100%, 14.8% 19.3%, 14.8% 100%, 0 100%);
+  clip-path: polygon(0 0, 27.4% 0, 51% 78%, 75% 0, 100% 0, 100% 100%, 85.3% 100%, 85.3% 19.3%, 60.2% 100%, 40.5% 100%, 15.2% 19.3%, 15.2% 100%, 0 100%);
 }
 
 .selected-work__heading {
@@ -90,20 +114,22 @@
 
 .selected-work__studies {
   display: grid;
-  gap: 0.75rem;
-}
-
-.selected-work__studies > .selected-work__photo {
-  filter: saturate(0.7);
+  gap: clamp(0.75rem, 1.3vw, 1.125rem);
 }
 
 .selected-work__plan {
-  inline-size: 75%;
+  inline-size: 73.5%;
   justify-self: center;
+  margin-inline-start: 0.25rem;
 }
 
 .selected-work__caption {
   font-size: clamp(0.875rem, 0.78rem + 0.3vw, 1rem);
+}
+
+.selected-work__number {
+  margin-inline-end: 0.38em;
+  word-spacing: 0.2em;
 }
 
 .selected-work__caption--companion {
@@ -124,8 +150,36 @@
 }
 
 @media (min-width: 48rem) {
+  .site-header--home {
+    padding-block: 0.6875rem 0.3125rem;
+  }
+
+  .site-header--home .site-header__nav {
+    justify-self: end;
+    inline-size: 22rem;
+  }
+
+  .site-header--home .site-header__links {
+    justify-content: space-between;
+    column-gap: 0.5rem;
+  }
+
+  .site-header--home :is(.site-header__brand, .site-header__link) {
+    font-size: 1.125rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  .site-header--home .site-header__link {
+    padding-inline: 0.125rem;
+  }
+
+  .site-header--home .site-header__link.site-nav__pending {
+    color: var(--color-text);
+  }
+
   .selected-work__grid {
-    grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+    grid-template-columns: minmax(0, 67fr) minmax(0, 33fr);
     row-gap: 0.5rem;
   }
 
@@ -133,14 +187,6 @@
     grid-row: span 2;
     grid-template-rows: subgrid;
   }
-
-  .selected-work__project--lead { grid-column: span 5; }
-  .selected-work__project--companion { grid-column: span 3; }
-}
-
-@media (min-width: 64rem) {
-  .selected-work__project--lead { grid-column: span 8; }
-  .selected-work__project--companion { grid-column: span 4; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -154,7 +200,8 @@
 }
 
 @media (forced-colors: active) {
-  .home-page__wordmark > :is(:first-child, :last-child) {
+  .home-page__wordmark > :is(:first-child, :last-child),
+  .home-page__wordmark > :nth-child(3)::after {
     background-color: CanvasText;
     forced-color-adjust: none;
   }

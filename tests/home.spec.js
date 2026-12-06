@@ -30,11 +30,24 @@ test('Home shows the wordmark and both selected projects without JavaScript', as
 test('the reference viewport shows both editorial columns and their captions', async ({ page }) => {
   await page.setViewportSize({ width: 1332, height: 750 });
   await page.goto('/');
+  await page.locator('html').evaluate((element) => element.ownerDocument.fonts.ready);
+  const header = page.getByRole('banner');
+  await expect(header.getByRole('link', { name: 'FORM Architecture Studio' })).toHaveText('Architecture studio');
+  const currentPage = header.getByRole('link', { name: 'Home', exact: true });
+  await expect(currentPage).toHaveAttribute('aria-current', 'page');
+  await expect(currentPage).toHaveCSS('text-decoration-line', 'underline');
+
+  const masthead = await page.locator('.home-page__wordmark').boundingBox();
   const work = page.getByRole('region', { name: 'Selected work' });
   const photos = work.getByRole('img');
   const [lead, companion] = await Promise.all([photos.nth(0).boundingBox(), photos.nth(1).boundingBox()]);
   expect(lead.x + lead.width).toBeLessThan(companion.x);
   expect(Math.abs(lead.y - companion.y)).toBeLessThan(1);
+  expect(Math.abs(masthead.x - 56)).toBeLessThanOrEqual(2);
+  expect(Math.abs(masthead.y - 77)).toBeLessThanOrEqual(2);
+  expect(Math.abs(masthead.width - 1220)).toBeLessThanOrEqual(2);
+  expect(Math.abs(lead.y - 345)).toBeLessThanOrEqual(2);
+  expect(Math.abs(companion.x - 880)).toBeLessThanOrEqual(2);
   await expect(work.getByText('Courtyard House', { exact: true })).toBeInViewport();
   await expect(work.getByText('Civic Gallery', { exact: true })).toBeInViewport();
 });

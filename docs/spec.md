@@ -16,6 +16,8 @@ FORM is an English-language portfolio for a fictional architecture studio. It he
 
 The shared header and footer link to Home, Projects, About, and Contact. Mark the current top-level page in navigation. The footer includes studio identity, services, and copyright. Social links require approved destinations. The newsletter area in the reference requires a content decision before implementation.
 
+The Home phase presents the two featured projects and the index callout. Their destinations become active when the Projects index and detail pages are implemented.
+
 ## Project filtering
 
 - Start with **All Projects** selected. The other options are **Architecture**, **Interiors**, and **Urban Design**. Apply one selection at a time without a page reload or a change to the order of matching entries.

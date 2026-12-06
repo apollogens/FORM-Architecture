@@ -1,27 +1,14 @@
 # Home image sources
 
-The built-in image generation tool created three standalone illustrations for the fictional portfolio. The photo assets depict fictional buildings, and the drawing is a conceptual plan. Each asset was resized and encoded locally as WebP. The reference composition was implemented separately in HTML and CSS.
+The photographs and plan are isolated media panels from the approved Home reference in `docs/references/home.png`. Each panel is served as its own optimized WebP. The reference stays outside the deployment root. HTML and CSS render the studio identity, masthead, navigation, structure, and captions independently.
 
-All files below are in `public/images/`.
-
-| Subject | File | Dimensions | Bytes |
+| Subject | File in `public/images/` | Dimensions | Bytes |
 | --- | --- | --- | ---: |
-| Courtyard House | `courtyard-house-800.webp` | 800 × 351 | 62,928 |
-| Courtyard House | `courtyard-house-1600.webp` | 1600 × 702 | 224,834 |
-| Civic Gallery | `civic-gallery-400.webp` | 400 × 190 | 8,752 |
-| Civic Gallery | `civic-gallery-800.webp` | 800 × 380 | 28,946 |
-| Civic Gallery plan | `civic-gallery-plan.webp` | 640 × 286 | 16,512 |
+| Courtyard House exterior | `courtyard-house-480.webp` | 480 × 211 | 29,634 |
+| Courtyard House exterior | `courtyard-house-804.webp` | 804 × 353 | 110,688 |
+| Civic Gallery interior | `civic-gallery-396.webp` | 396 × 188 | 13,556 |
+| Civic Gallery floor plan | `civic-gallery-plan.webp` | 291 × 133 | 9,922 |
 
-## Generation prompts
+The crop boxes in the original, in pixels from the top left with exclusive right and bottom edges, are `(56, 344, 860, 697)` for the exterior, `(880, 344, 1276, 532)` for the interior, and `(934, 549, 1225, 682)` for the plan. The exterior has a downsampled source for narrow layouts. The plan's blue lines were extracted onto transparency and saved losslessly to let the page background show through.
 
-### Courtyard House exterior
-
-Standalone photorealistic architectural editorial photograph for a fictional portfolio, very wide landscape approximately 2.28:1. Eye-level three-quarter view from the lower courtyard. A long cantilevered warm gray-beige brick volume begins at about one-quarter frame and stretches to the right edge, above recessed dark floor-to-ceiling glazing. Pale board-formed concrete retaining wall traverses the lower right, stone entrance steps at lower left. Dark olive deciduous canopy overhangs from upper left and throws dappled sun onto brick. Pale hazy blue sky at upper right. Muted natural warm afternoon light, real architectural detail, restrained contemporary European setting. Preserve wide composition, occupy the frame edge to edge. No people, text, interface, frame, borders, or watermark. Produce only the exterior photograph.
-
-### Civic Gallery interior
-
-Standalone photorealistic architectural editorial photograph for the fictional Civic Gallery. Wide landscape approximately 2.1:1, frame edge to edge. Unoccupied minimalist board-formed beige-gray concrete gallery interior, quiet warm wall dominating the left two-thirds, sharply angled late-afternoon light and shadow raking across it and over the polished floor. Rectangular doorway in a thick wall just right of center frames a distant tall window and green trees. Slim plain warm timber bench enters at the very right by the wall. Strong simple orthogonal planes and muted natural tones. No artwork, people, text, UI, borders, or watermark. Produce only the interior photo.
-
-### Civic Gallery floor plan
-
-Standalone graphic architectural floor plan asset, wide landscape approximately 2.24:1, centered on a perfectly flat off-white #F7F5F3 canvas, clean orthographic top view, thin cobalt blue drafting lines and a few thicker cobalt wall segments. Depict a central square open courtyard with one delicate plan-view tree, rectangular rooms and passage wings on both sides, a stair and short projecting vestibules. Sparse technical drafting and delicate gray-blue construction lines, line work slightly airy, diagram occupying most of width with a narrow quiet margin. No title, text, legends, lettering, dimension numbers, UI, shadows, or watermark. Produce only the floor plan drawing.
+The native crops set the maximum image detail, so wider layouts and high-density displays may show softer images. The previous generated variants depicted different fictional buildings and were superseded by these approved compositions.
