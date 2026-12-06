@@ -110,3 +110,7 @@
     margin-block-start: var(--space-stack);
   }
 }
+
+.site-footer__link:is([aria-current='page'], [aria-current='location']) {
+  font-weight: 700;
+}

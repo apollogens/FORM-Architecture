@@ -44,7 +44,8 @@ test.describe('native navigation', () => {
     const footer = page.getByRole('contentinfo');
     const navigation = footer.getByRole('navigation', { name: 'Navigation' });
     await expect(navigation.getByRole('link', { name: 'Projects', exact: true })).toHaveAttribute('href', './projects/index.html');
-    await expect(navigation.getByRole('link', { name: /About|Contact/ })).toHaveCount(0);
+    await expect(navigation.getByRole('link', { name: 'About', exact: true })).toHaveAttribute('href', './about/index.html');
+    await expect(navigation.getByRole('link', { name: 'Contact', exact: true })).toHaveAttribute('href', './contact/index.html');
     await expect(footer.getByRole('link', { name: 'hello@form.example' })).toHaveAttribute('href', 'mailto:hello@form.example');
     await navigation.getByRole('link', { name: 'Home', exact: true }).click();
     await expect(page).toHaveURL(/\/index\.html$/);

@@ -12,7 +12,7 @@ FORM is an English-language portfolio for a fictional architecture studio. It he
 | Projects | Introductory copy, category filters, a featured project, and an index of project previews with title, year, and category. Select a category or open a project. |
 | Project Details | One direct URL per listed project with its title, year, category, short description, and imagery or drawings. A large title and ruled metadata block introduce the project. The “Back to Projects” link returns to the index. |
 | About | Studio introduction, architectural photography, practice figures, disciplines, and the studio’s approach. “Our approach” links to the approach content on the page. |
-| Contact | Display the demo email, phone, and office location. “Get in touch” opens an email draft. The map treatment is pending. |
+| Contact | Display the demo email, phone, and studio city. “Get in touch” opens an email draft and the phone link invokes the device dialer. The location panel shows a locally hosted street map of Paris and links to OpenStreetMap. |
 
 The shared header and footer link to Home, Projects, About, and Contact. Mark the current top-level page in navigation. The footer includes studio identity, services, and copyright. Social links require approved destinations. The newsletter area in the reference requires a content decision before implementation.
 
@@ -26,7 +26,7 @@ Home links to Courtyard House and Civic Gallery and includes a link to the Proje
 
 ## Fictional content
 
-The published catalog contains five fictional projects in this order. Image sources are recorded in [Projects image provenance](project-assets.md). Practice figures belong to the About phase.
+The published catalog contains five fictional projects in this order. Image sources are recorded in [Projects image provenance](project-assets.md).
 
 | Project | Year | Category |
 | --- | --- | --- |
@@ -36,7 +36,9 @@ The published catalog contains five fictional projects in this order. Image sour
 | Timber Exchange | 2022 | Urban Design |
 | Garden Walk | 2021 | Urban Design |
 
-Identify the Contact details as demo content. Use `hello@form.example`, `+33 1 99 00 01 26`, and `FORM Studio, Paris, France` without a street address. The email and phone links demonstrate their respective device actions. Delivery and a staffed office are outside the demo scope. [Arcep’s reserved range for fictional numbers](https://www.arcep.fr/uploads/tx_gsavis/22-1583.pdf?v=1678698700#page=83)
+About presents the reference's fictional practice figures of 10+ years, 40+ completed projects, and three areas of work. The five entries above are the published portfolio selection.
+
+Contact identifies `hello@form.example`, `+33 1 99 00 01 26`, and `FORM Studio, Paris, France` as demonstration details. The footer repeats the city and demo email. The office link reaches the city map, whose marker denotes the public landmark Place des Vosges. The contact links demonstrate native device actions. Delivery and a staffed office are outside the demo scope. [French number range reference](https://www.arcep.fr/uploads/tx_gsavis/22-1583.pdf?v=1678698700#page=83)
 
 ## Acceptance criteria
 

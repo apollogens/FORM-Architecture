@@ -28,8 +28,8 @@ Manrope was designed by Mikhail Sharanda. `public/fonts/manrope-latin.woff2` is 
 
 - Copy the semantic `.site-header`, `main#main-content`, and `.site-footer` from `public/index.html` when adding a page. Use `.editorial-grid` and the shared header and footer stylesheets. The footer's inner grid repeats the parent track count to keep the rule and columns inside the page gutters. Align the skip link to the main landmark and set `aria-current="page"` on the matching primary and footer links.
 - At 48 rem and wider, place the compact studio lockup on the left and the primary links on the right. Home uses its own studio descriptor. At narrower widths, a native button discloses a single navigation list in the page flow. JavaScript sets `aria-expanded`, closes on Escape, and keeps focus reachable across the breakpoint. The default HTML displays the list when JavaScript is unavailable.
-- Home and Projects are live. About (`about/index.html`) and Contact (`contact/index.html`) remain visible pending labels. As each page lands, replace its pending labels with links and adjust paths to keep nested static deployment working. The Projects link uses `aria-current="page"` at the index and `aria-current="location"` on detail pages.
-- The footer uses an editorial top rule, a large studio lockup, copyright, navigation, three approved disciplines, and the spec's demo email in the divided contact column. Its desktop columns become a stacked layout with paired Navigation and Services columns at narrow widths. Social links await approved destinations. Newsletter signup remains outside the release scope.
+- Home, Projects, About, and Contact are reachable in every header and footer. The current top-level link uses `aria-current="page"`. The Projects link uses `aria-current="location"` on detail pages. All destinations use relative URLs for nested static deployment.
+- The footer uses an editorial top rule, a large studio lockup, copyright, navigation, three approved disciplines, and the demo city and email in the divided contact column. Its desktop columns become a stacked layout with paired Navigation and Services columns at narrow widths. Social links await approved destinations. Newsletter signup remains outside the release scope.
 
 ## Home composition
 
@@ -44,6 +44,11 @@ Manrope was designed by Mikhail Sharanda. `public/fonts/manrope-latin.woff2` is 
 - Each `projects/<slug>/index.html` uses the shared `.project-detail` layout and stylesheet. The reusable structure contains a return link, a large heading, a semantic metadata list, a description, and a lead photograph. An optional drawing sits beside the photograph at wider widths and follows it on mobile, as shown on Civic Gallery. Compact sources use a narrower media measure on larger screens.
 - See [Projects image provenance and encoded sizes](project-assets.md). The reference supplies the three fully visible project photographs. Generated photos fill the two partially shown positions and their detail routes.
 
+## About and Contact
+
+- Both pages pair a large Manrope heading with introductory copy separated by a vertical rule at 48 rem and above. At 64 rem and above, About places a full-bleed facade photograph next to the practice figures, three ruled disciplines, and the approach link. Contact aligns three contact rows and the email action next to the city map. The media and content stack below 64 rem, and the introductory copy stacks below 48 rem.
+- The About link targets an in-page approach section. On Contact, the office row is an in-page link to the map. Email and telephone use native `mailto:` and `tel:` links. The city map is a local WebP rendered from OpenStreetMap data, with a credit link and a city-level link to OpenStreetMap. The page deploys without map requests, API credentials, or a runtime map library. See [studio media provenance](studio-assets.md).
+
 ## Tooling and delivery
 
 - Use a Node.js version supported by `package.json` (`^20.19.0`, `^22.13.0`, or `>=24`). Run `npm ci` and `npx playwright install chromium` for a fresh checkout. npm packages are development dependencies, and tooling lives outside `public/`.
@@ -55,8 +60,5 @@ Manrope was designed by Mikhail Sharanda. `public/fonts/manrope-latin.woff2` is 
 
 | Decision | Resolve in |
 | --- | --- |
-| Remaining page-specific responsive compositions | Phases 06–08 |
-| Final imagery and copy | Relevant page phase |
-| Contact location panel and map treatment | Phase 07 |
-| Footer social destinations, if approved | Phase 08 |
-| Hosting provider and publication | Phase 09 |
+| Footer social destinations, if approved | Phase 07 |
+| Hosting provider and publication | Phase 08 |

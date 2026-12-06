@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contact — FORM Architecture Studio</title>
+    <link rel="icon" href="data:,">
+    <link rel="preload" href="../fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../styles/base.css">
+    <link rel="stylesheet" href="../styles/site-header.css">
+    <link rel="stylesheet" href="../styles/site-footer.css">
+    <link rel="stylesheet" href="../styles/studio.css">
+    <script>
+      document.documentElement.dataset.navigationLoading = '';
+      const finishNavigation = () => delete document.documentElement.dataset.navigationLoading;
+      import('../scripts/main.js').then(finishNavigation, finishNavigation);
+    </script>
+  </head>
+  <body>
+    <header class="editorial-grid site-header site-header--portfolio site-header--studio">
+      <a class="site-header__skip" href="#main-content">Skip to content</a>
+      <a class="site-header__brand" href="../index.html">
+        <span class="site-header__wordmark">FORM</span>
+        <span class="site-header__descriptor">Architecture<br>studio</span>
+      </a>
+      <button class="site-header__toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" data-menu-toggle hidden>Menu</button>
+      <nav class="site-header__nav" id="primary-navigation" aria-label="Primary">
+        <ul class="site-header__links">
+          <li><a class="site-header__link" href="../index.html">Home</a></li>
+          <li><a class="site-header__link" href="../projects/index.html">Projects</a></li>
+          <li><a class="site-header__link" href="../about/index.html">About</a></li>
+          <li><a class="site-header__link" href="./index.html" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main class="editorial-grid studio-page contact-page" id="main-content" tabindex="-1">
+      <header class="studio-page__intro">
+        <h1>Contact</h1>
+        <p>Let’s build<br class="contact-page__intro-break"> something together.</p>
+      </header>
+      <div class="contact-page__layout">
+        <section class="contact-page__details" aria-label="Contact details">
+          <address>
+            <dl class="contact-page__rows">
+              <div>
+                <dt>Email</dt>
+                <dd><a href="mailto:hello@form.example">hello@form.example <span class="studio-arrow" aria-hidden="true"></span></a></dd>
+              </div>
+              <div>
+                <dt>Phone</dt>
+                <dd><a href="tel:+33199000126">+33 1 99 00 01 26 <span class="studio-arrow" aria-hidden="true"></span></a></dd>
+              </div>
+              <div>
+                <dt>Office</dt>
+                <dd><a href="#studio-map"><span>FORM Studio,<br>Paris, France</span> <span class="studio-arrow" aria-hidden="true"></span></a></dd>
+              </div>
+            </dl>
+          </address>
+          <a class="studio-page__action" href="mailto:hello@form.example">Get in touch <span class="studio-arrow" aria-hidden="true"></span></a>
+          <p class="contact-page__note">Demonstration contact details for a fictional studio.</p>
+        </section>
+        <figure class="contact-map" id="studio-map" tabindex="-1" aria-labelledby="studio-map-title">
+          <figcaption class="contact-map__summary">
+            <strong id="studio-map-title">Paris, France</strong>
+            <span>Studio city</span>
+            <a href="https://www.openstreetmap.org/#map=16/48.8571/2.3635">Open in OpenStreetMap</a>
+          </figcaption>
+          <img src="../images/paris-le-marais.webp" width="1008" height="820"
+            alt="Street map of Le Marais in Paris with Place des Vosges marked as a public landmark">
+          <a class="contact-map__credit" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>
+        </figure>
+      </div>
+    </main>
+    <footer class="editorial-grid site-footer">
+      <div class="site-footer__layout">
+        <div class="site-footer__identity">
+          <a class="site-footer__brand" href="../index.html">
+            <span class="site-footer__wordmark">FORM</span>
+            <span class="site-footer__label">Architecture<br>Studio</span>
+          </a>
+        </div>
+        <nav class="site-footer__navigation" aria-labelledby="footer-navigation">
+          <h2 class="site-footer__label" id="footer-navigation">Navigation</h2>
+          <ul class="site-footer__list">
+            <li><a class="site-footer__link" href="../index.html">Home</a></li>
+            <li><a class="site-footer__link" href="../projects/index.html">Projects</a></li>
+            <li><a class="site-footer__link" href="../about/index.html">About</a></li>
+            <li><a class="site-footer__link" href="./index.html" aria-current="page">Contact</a></li>
+          </ul>
+        </nav>
+        <section class="site-footer__services" aria-labelledby="footer-services">
+          <h2 class="site-footer__label" id="footer-services">Services</h2>
+          <ul class="site-footer__list">
+            <li>Architecture</li>
+            <li>Interiors</li>
+            <li>Urban Design</li>
+          </ul>
+        </section>
+        <section class="site-footer__contact" aria-labelledby="footer-contact">
+          <h2 class="site-footer__label" id="footer-contact">Stay in touch</h2>
+          <p>Demo studio · Paris, France</p>
+          <a class="site-footer__link" href="mailto:hello@form.example">hello@form.example</a>
+        </section>
+        <small class="site-footer__copyright">© 2026 FORM Studio.<br>All rights reserved.</small>
+      </div>
+    </footer>
+  </body>
+</html>

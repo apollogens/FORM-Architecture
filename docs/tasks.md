@@ -46,19 +46,20 @@ Phase verification passed with ESLint and nine Chromium tests via `npm run verif
 - **Visual review:** Compared the index at 1332 × 750 with the original. The featured row begins at approximately (249, 251), spans 1044 CSS pixels, and uses the sampled cobalt as a flat color. Remaining differences include Manrope letter shapes and label metrics, flat surfaces, the two newly composed photographs in the lower row, and counts from the published catalog. Inspected stacked mobile and horizontal tablet versions. See [image provenance and resolution limits](project-assets.md).
 - **Verification:** ESLint and all 16 Chromium tests passed via `npm run verify`. Checked seven routes from a nested static URL across 320, 390, 767, 768, 1024, 1332, and 1440 CSS pixels. Verified relative links, visible focus, forced colors, reduced motion, image decoding, and the complete catalog and detail navigation with JavaScript disabled or the filter module unavailable. Off-white text on the featured cobalt measured 10.12:1 contrast.
 
-## Phase 06 — About
+## Phase 06 — About and Contact
 
-- [ ] **06.01 Build About** (after 03.02 and 03.03). The introduction, photography, practice figures, and disciplines follow the reference. The approach link reaches the approach content, and navigation to About resolves.
+- [x] **06.01 Build About** (after 03.02 and 03.03). The introduction, facade photograph, three fictional practice figures, and ruled disciplines follow the reference. The approach action reaches the approach section.
+- [x] **06.02 Build Contact** (after 03.02 and 03.03). The page presents the demo email, phone, city, and a credited local map. Email and phone targets were inspected without sending or dialing. The office row jumps to the map.
+- [x] **06.03 Activate remaining navigation** (after 06.01 and 06.02). All nine pages link to the four top-level pages in their header and footer. The active states distinguish top-level routes from project details. The footer uses the same demo city and email throughout.
 
-## Phase 07 — Contact
+- **Visual review:** Compared both pages with the originals at 1332 × 750. About retains the full-bleed photograph and the three-part figures row. Contact retains the ruled contact block and separate rounded map panel. Differences include letter contours, a flat background, the approved fictional contact values, and the independently rendered street map with the public landmark. Smaller layouts stack the media and content. See [studio media provenance](studio-assets.md).
+- **Verification:** ESLint and all 19 Chromium tests passed via `npm run verify`. Checked all nine routes under a nested static URL at 320, 390, 767, 768, 1024, 1332, and 1440 CSS pixels. Verified local assets, visible keyboard focus, active navigation, native fragment links, forced colors, reduced motion, and direct access without JavaScript. Contact made no automatic requests to external map services.
 
-- [ ] **07.01 Build Contact** (after 03.02 and 03.03). Use the location panel treatment approved for the phase. Display the fictional contact details and verify the email and phone link targets, the email action, and navigation to Contact.
+## Phase 07 — Shared layout review
 
-## Phase 08 — Shared layout rollout
+- [ ] **07.01 Verify the shared layout across all pages** (after 05.02 and 06.03). Review the shared header and footer against their approved references, including responsive reflow and mobile menu behavior. Apply any social destinations approved for the phase.
 
-- [ ] **08.01 Verify the shared layout across all pages** (after 03.03, 05.02, 06.01, and 07.01). Verify the shared header and footer on every page, including relative links, current-page state, mobile menu behavior, and footer reflow. Apply any social destinations approved for the phase.
+## Phase 08 — Verification and release readiness
 
-## Phase 09 — Verification and release readiness
-
-- [ ] **09.01 Verify site acceptance** (after 05.03 and 08.01). Run lint and Chromium coverage. Review all page types at the three viewport samples, exercise keyboard and no-JavaScript flows, and compare the five reference compositions. Record results against the specification and rerun checks after fixes.
-- [ ] **09.02 Verify the static release** (after 09.01). Serve only `public/` at a nested path and verify direct routes, links, and assets. Record the publishing decision and deploy to the approved host if publication is authorized.
+- [ ] **08.01 Verify site acceptance** (after 05.03 and 07.01). Run lint and Chromium coverage. Review all page types at the three viewport samples, exercise keyboard and no-JavaScript flows, and compare the five reference compositions. Record results against the specification and rerun checks after fixes.
+- [ ] **08.02 Verify the static release** (after 08.01). Serve only `public/` at a nested path and verify direct routes, links, and assets. Record the publishing decision and deploy to the approved host if publication is authorized.

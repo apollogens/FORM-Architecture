@@ -182,10 +182,6 @@
     padding-inline: 0.125rem;
   }
 
-  .site-header--home .site-header__link.site-nav__pending {
-    color: var(--color-text);
-  }
-
   .selected-work__grid {
     grid-template-columns: minmax(0, 67fr) minmax(0, 33fr);
     row-gap: 0.5rem;
