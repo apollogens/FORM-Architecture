@@ -4,7 +4,7 @@ An editorial portfolio for a fictional architecture studio in Paris. The site ha
 
 [![FORM home page with a full-width navy wordmark, architectural photographs and a floor plan](docs/media/readme-cover.webp)](docs/screenshots/home-desktop.webp)
 
-[Interface](#interface) · [Engineering](#engineering) · [Verification](#verification-and-performance) · [Local development](#local-development)
+[Live site](https://apollogens.github.io/FORM-Architecture/) · [Interface](#interface) · [Engineering](#engineering) · [Verification](#verification-and-performance) · [Local development](#local-development)
 
 ## Interface
 
@@ -69,6 +69,6 @@ Open `http://127.0.0.1:4173/`. On Linux CI, Playwright can install the browser s
 
 ## Deployment and credits
 
-Serve `public/` from any static host that serves directory indexes. The included GitHub Pages workflow verifies pushes and pull requests. Publication is a separate manual run from the default branch. The candidate has been verified locally. [Release notes and publishing steps](docs/release-notes.md)
+Serve `public/` from any static host that serves directory indexes. FORM runs on GitHub Pages. The workflow verifies pushes and pull requests, and publication is a separate manual run from the default branch. [Release notes and publishing steps](docs/release-notes.md)
 
 The studio, figures, and contact details are fictional. Some crops retain their original resolution, and the local map pin identifies Place des Vosges, a public landmark. Canonical URLs and the sitemap depend on the final hostname. Manrope uses the SIL Open Font License 1.1, and the map uses OpenStreetMap data under ODbL. [Font license](public/fonts/manrope-OFL.txt) · [Home imagery](docs/home-assets.md) · [Project imagery](docs/project-assets.md) · [Studio imagery and map](docs/studio-assets.md)

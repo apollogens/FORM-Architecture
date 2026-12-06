@@ -54,11 +54,11 @@ Manrope was designed by Mikhail Sharanda. `public/fonts/manrope-latin.woff2` is 
 - Use a Node.js version supported by `package.json` (`^20.19.0`, `^22.13.0`, or `>=24`). Run `npm ci` and `npx playwright install chromium webkit` for a fresh checkout. npm packages are development dependencies, and tooling lives outside `public/`. Use the same `PLAYWRIGHT_BROWSERS_PATH` for installation and testing when choosing a project-local browser cache.
 - Run `npm run dev` to serve `public/` at `http://127.0.0.1:4173/`. Set `PORT` to select another port. Run `npm run lint` for ESLint or `npm test` for Playwright. `npm run verify` runs both. Playwright starts its own server on port 4174.
 - Chromium and WebKit run the same Playwright suite. It checks all nine routes at 320, 768, and 1440 CSS pixels, plus keyboard focus, no-JavaScript entry points, module failures, and delayed enhancement. Each page has a unique title and description. See the [final quality audit](quality-audit.md) for visual, compatibility, and laboratory performance results.
-- GitHub Pages is the prepared static deployment target. The workflow verifies changes and uploads only `public/` for an explicitly requested publication from the default branch. The candidate requires no application build or server. Direct URLs, assets, and navigation were verified under a nested deployment path. [Release notes and publishing steps](release-notes.md)
+- GitHub Pages hosts the static release. The workflow verifies changes and uploads only `public/` for an explicitly requested publication from the default branch. The site requires no application build or server. Direct URLs, assets, and navigation were verified under a nested deployment path. [Release notes and publishing steps](release-notes.md)
 
 ## Pending decisions
 
 | Decision | Resolve in |
 | --- | --- |
 | Footer social destinations, if approved | Phase 07 |
-| Pages activation, public asset distribution rights, release hostname, and publication | Repository owner approval |
+| Permanent hostname and future releases | Repository owner decision |
