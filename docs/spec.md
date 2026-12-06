@@ -10,13 +10,13 @@ FORM is an English-language portfolio for a fictional architecture studio. It he
 | --- | --- |
 | Home | FORM wordmark, studio descriptor, and a selection of projects with photography and drawings. Open a featured project or follow “View all projects” to Projects. |
 | Projects | Introductory copy, category filters, a featured project, and an index of project previews with title, year, and category. Select a category or open a project. |
-| Project Details | One direct URL per listed project with its title, year, category, short description, and imagery or drawings. Provide a link back to Projects. The composition is pending. |
+| Project Details | One direct URL per listed project with its title, year, category, short description, and imagery or drawings. A large title and ruled metadata block introduce the project. The “Back to Projects” link returns to the index. |
 | About | Studio introduction, architectural photography, practice figures, disciplines, and the studio’s approach. “Our approach” links to the approach content on the page. |
 | Contact | Display the demo email, phone, and office location. “Get in touch” opens an email draft. The map treatment is pending. |
 
 The shared header and footer link to Home, Projects, About, and Contact. Mark the current top-level page in navigation. The footer includes studio identity, services, and copyright. Social links require approved destinations. The newsletter area in the reference requires a content decision before implementation.
 
-The Home phase presents the two featured projects and the index callout. Their destinations become active when the Projects index and detail pages are implemented.
+Home links to Courtyard House and Civic Gallery and includes a link to the Projects index. The index and its detail pages mark Projects as the current navigation section.
 
 ## Project filtering
 
@@ -26,7 +26,15 @@ The Home phase presents the two featured projects and the index callout. Their d
 
 ## Fictional content
 
-Use the reference names Courtyard House (2024, Architecture), Civic Gallery (2023, Interiors), and Riverside Pavilion (2023, Architecture) as fictional examples. The final catalog, imagery, descriptions, and practice figures are pending. Include at least one entry in each category so every filter can be verified against published content.
+The published catalog contains five fictional projects in this order. Image sources are recorded in [Projects image provenance](project-assets.md). Practice figures belong to the About phase.
+
+| Project | Year | Category |
+| --- | --- | --- |
+| Courtyard House | 2024 | Architecture |
+| Civic Gallery | 2023 | Interiors |
+| Riverside Pavilion | 2023 | Architecture |
+| Timber Exchange | 2022 | Urban Design |
+| Garden Walk | 2021 | Urban Design |
 
 Identify the Contact details as demo content. Use `hello@form.example`, `+33 1 99 00 01 26`, and `FORM Studio, Paris, France` without a street address. The email and phone links demonstrate their respective device actions. Delivery and a staffed office are outside the demo scope. [Arcep’s reserved range for fictional numbers](https://www.arcep.fr/uploads/tx_gsavis/22-1583.pdf?v=1678698700#page=83)
 
@@ -34,7 +42,7 @@ Identify the Contact details as demo content. Use `hello@form.example`, `+33 1 9
 
 1. Every page and listed project loads directly from static hosting. Internal navigation resolves, featured work opens its matching detail page, and the detail page links back to the index. Pages and core links work with JavaScript disabled.
 2. With JavaScript enabled, each category shows exactly its matching entries. All Projects restores the full index. Displayed counts match the catalog, and keyboard and pointer input produce the same results.
-3. Check every page type at 320, 768, and 1440 CSS pixels. There is no horizontal page overflow, clipped essential content, or overlap between controls. Grids reflow, images fit their containers, and reading and focus order remain logical. These widths are acceptance samples. Breakpoints and compositions are pending.
+3. Check every page type at 320, 768, and 1440 CSS pixels. There is no horizontal page overflow, clipped essential content, or overlap between controls. Grids reflow, images fit their containers, and reading and focus order remain logical.
 4. Each page has a unique title, one descriptive main heading, semantic landmarks, and a skip link. All interactive controls have accessible names and visible focus. Meaningful images have descriptive alternatives, and decorative images have empty alternatives. Text contrast is at least 4.5:1 for regular text and 3:1 for large text. Reduced-motion preferences suppress nonessential transitions. [WCAG 2.2](https://www.w3.org/TR/2023/REC-WCAG22-20231005/)
 5. Contact displays the demo values. Inspect `mailto:` and `tel:` targets without sending or dialing. A Chromium run reports no uncaught page errors or failed local asset requests. The site has zero npm runtime dependencies.
 

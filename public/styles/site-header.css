@@ -107,6 +107,12 @@
   white-space: nowrap;
 }
 
+@media (width < 48rem) {
+  [data-navigation-loading] .site-header__nav {
+    display: none;
+  }
+}
+
 @media (min-width: 48rem) {
   .site-header__brand {
     gap: var(--space-stack);
@@ -128,7 +134,7 @@
   }
 }
 
-.site-header__link[aria-current='page'] {
+.site-header__link:is([aria-current='page'], [aria-current='location']) {
   font-weight: 700;
   text-decoration: underline;
   text-decoration-thickness: 0.125rem;

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Riverside Pavilion — FORM Architecture Studio</title>
+    <link rel="icon" href="data:,">
+    <link rel="preload" href="../../fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../styles/base.css">
+    <link rel="stylesheet" href="../../styles/site-header.css">
+    <link rel="stylesheet" href="../../styles/site-footer.css">
+    <link rel="stylesheet" href="../../styles/projects.css">
+    <script>
+      document.documentElement.dataset.navigationLoading = '';
+      const finishNavigation = () => delete document.documentElement.dataset.navigationLoading;
+      import('../../scripts/main.js').then(finishNavigation, finishNavigation);
+    </script>
+  </head>
+  <body>
+    <header class="editorial-grid site-header site-header--portfolio">
+      <a class="site-header__skip" href="#main-content">Skip to content</a>
+      <a class="site-header__brand" href="../../index.html">
+        <span class="site-header__wordmark">FORM</span>
+        <span class="site-header__descriptor">Architecture<br>studio</span>
+      </a>
+      <button class="site-header__toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" data-menu-toggle hidden>Menu</button>
+      <nav class="site-header__nav" id="primary-navigation" aria-label="Primary">
+        <ul class="site-header__links">
+          <li><a class="site-header__link" href="../../index.html">Home</a></li>
+          <li><a class="site-header__link" href="../index.html" aria-current="location">Projects</a></li>
+          <li><span class="site-header__link site-nav__pending">About<span class="site-nav__status"> (coming soon)</span></span></li>
+          <li><span class="site-header__link site-nav__pending">Contact<span class="site-nav__status"> (coming soon)</span></span></li>
+        </ul>
+      </nav>
+    </header>
+    <main class="editorial-grid project-detail" id="main-content" tabindex="-1">
+      <a class="project-detail__back" href="../index.html"><span aria-hidden="true">←</span> Back to Projects</a>
+      <article class="project-detail__layout">
+        <header class="project-detail__intro">
+          <h1>Riverside Pavilion</h1>
+          <div class="project-detail__summary">
+            <dl class="project-detail__metadata">
+              <div><dt>Category</dt><dd>Architecture</dd></div>
+              <div><dt>Year</dt><dd><time datetime="2023">2023</time></dd></div>
+            </dl>
+            <p>A low concrete pavilion marks the junction of the riverside path and a public terrace. Its deep opening gives shade and frames a view along the embankment.</p>
+          </div>
+        </header>
+        <div class="project-detail__photo project-detail__photo--compact">
+          <img src="../../images/riverside-pavilion.webp" width="291" height="166" fetchpriority="high" alt="Angular concrete pavilion with tree shadows across a pale wall">
+        </div>
+      </article>
+    </main>
+    <footer class="editorial-grid site-footer">
+      <div class="site-footer__layout">
+        <div class="site-footer__identity">
+          <a class="site-footer__brand" href="../../index.html">
+            <span class="site-footer__wordmark">FORM</span>
+            <span class="site-footer__label">Architecture<br>Studio</span>
+          </a>
+        </div>
+        <nav class="site-footer__navigation" aria-labelledby="footer-navigation">
+          <h2 class="site-footer__label" id="footer-navigation">Navigation</h2>
+          <ul class="site-footer__list">
+            <li><a class="site-footer__link" href="../../index.html">Home</a></li>
+            <li><a class="site-footer__link" href="../index.html" aria-current="location">Projects</a></li>
+            <li><span class="site-nav__pending">About<span class="site-nav__status"> (coming soon)</span></span></li>
+            <li><span class="site-nav__pending">Contact<span class="site-nav__status"> (coming soon)</span></span></li>
+          </ul>
+        </nav>
+        <section class="site-footer__services" aria-labelledby="footer-services">
+          <h2 class="site-footer__label" id="footer-services">Services</h2>
+          <ul class="site-footer__list">
+            <li>Architecture</li>
+            <li>Interiors</li>
+            <li>Urban Design</li>
+          </ul>
+        </section>
+        <section class="site-footer__contact" aria-labelledby="footer-contact">
+          <h2 class="site-footer__label" id="footer-contact">Stay in touch</h2>
+          <p>Demo studio email</p>
+          <a class="site-footer__link" href="mailto:hello@form.example">hello@form.example</a>
+        </section>
+        <small class="site-footer__copyright">© 2026 FORM Studio.<br>All rights reserved.</small>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -13,7 +13,9 @@ test('Home shows the wordmark and both selected projects without JavaScript', as
     await expect(work.getByText('Courtyard House', { exact: true })).toBeVisible();
     await expect(work.getByText('Civic Gallery', { exact: true })).toBeVisible();
     await expect(work.getByText(/View all projects/)).toBeVisible();
-    await expect(work.getByRole('link', { name: /view all projects/i })).toHaveCount(0);
+    await expect(work.getByRole('link', { name: 'View all projects' })).toHaveAttribute('href', './projects/index.html');
+    await expect(work.getByRole('link', { name: 'Courtyard House' })).toHaveAttribute('href', './projects/courtyard-house/index.html');
+    await expect(work.getByRole('link', { name: 'Civic Gallery' })).toHaveAttribute('href', './projects/civic-gallery/index.html');
     const images = work.getByRole('img');
     await expect(images).toHaveCount(3);
     for (const img of await images.all()) {

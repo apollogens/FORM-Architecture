@@ -37,24 +37,28 @@ Phase verification passed with ESLint and nine Chromium tests via `npm run verif
 - **Responsive review:** Inspected renders at 320, 390, 768, 1024, 1332, and 1440 CSS pixels. Home stacks its two projects below 48 rem and aligns their captions in the wider two-column layout. At tablet widths the index callout can wrap within the companion caption. The 390 × 844 Chromium capture includes the full page.
 - **Verification:** ESLint and all 12 Chromium tests passed via `npm run verify`. Checked keyboard focus, no-JavaScript and failed-module navigation, reduced motion, forced colors, and relative links and assets under a nested static URL. All images decoded, the larger exterior was selected at a pixel ratio of 2 on mobile, and there were no unexpected local request failures, horizontal overflow, or initial layout shifts at the eight sampled widths from 320 to 1732 CSS pixels. Desktop text contrasts measured 16.33:1 for navy and 7.40:1 for cobalt on off-white.
 
-## Projects and Project Details — separate phase pending approval
-- [ ] **04.01 Build the Projects index** (after 04.00). Use the fictional catalog approved for the phase and render it as a static index with a featured entry, preview metadata, and links to planned detail URLs. Every category has an entry, and the full index is readable with JavaScript disabled.
-- [ ] **04.02 Build Project Details** (after 04.01 and 04.00). Use the detail composition approved for the phase and implement a directly loadable page for every catalog entry. All Home and Projects links resolve, and each detail page links back to Projects.
-- [ ] **04.03 Enhance the category filter** (after 04.01). Verify every selection, catalog counts, announced results, retained keyboard focus, and the full index with JavaScript disabled.
+## Phase 05 — Projects and Project Details
 
-## Phase 05 — About
+- [x] **05.01 Build the Projects index** (after 04.00). The static catalog has a featured entry, four previews, and a link to each detail page. Each category has published work, and the index stays readable without JavaScript.
+- [x] **05.02 Build Project Details** (after 05.01 and 04.00). Five direct detail routes share a layout derived from the approved editorial design. Home's two project links and index callout resolve, and each detail page links back to Projects.
+- [x] **05.03 Enhance the category filter** (after 05.01). Verified counts of 05, 02, 01, and 02 for All Projects, Architecture, Interiors, and Urban Design. Each selection retains keyboard focus, preserves the order of matching entries, and announces the result count.
 
-- [ ] **05.01 Build About** (after 03.02 and 03.03). The introduction, photography, practice figures, and disciplines follow the reference. The approach link reaches the approach content, and navigation to About resolves.
+- **Visual review:** Compared the index at 1332 × 750 with the original. The featured row begins at approximately (249, 251), spans 1044 CSS pixels, and uses the sampled cobalt as a flat color. Remaining differences include Manrope letter shapes and label metrics, flat surfaces, the two newly composed photographs in the lower row, and counts from the published catalog. Inspected stacked mobile and horizontal tablet versions. See [image provenance and resolution limits](project-assets.md).
+- **Verification:** ESLint and all 16 Chromium tests passed via `npm run verify`. Checked seven routes from a nested static URL across 320, 390, 767, 768, 1024, 1332, and 1440 CSS pixels. Verified relative links, visible focus, forced colors, reduced motion, image decoding, and the complete catalog and detail navigation with JavaScript disabled or the filter module unavailable. Off-white text on the featured cobalt measured 10.12:1 contrast.
 
-## Phase 06 — Contact
+## Phase 06 — About
 
-- [ ] **06.01 Build Contact** (after 03.02 and 03.03). Use the location panel treatment approved for the phase. Display the fictional contact details and verify the email and phone link targets, the email action, and navigation to Contact.
+- [ ] **06.01 Build About** (after 03.02 and 03.03). The introduction, photography, practice figures, and disciplines follow the reference. The approach link reaches the approach content, and navigation to About resolves.
 
-## Phase 07 — Shared layout rollout
+## Phase 07 — Contact
 
-- [ ] **07.01 Verify the shared layout across all pages** (after 03.03, 04.02, 05.01, and 06.01). Verify the shared header and footer on every page, including relative links, current-page state, mobile menu behavior, and footer reflow. Apply any social destinations approved for the phase.
+- [ ] **07.01 Build Contact** (after 03.02 and 03.03). Use the location panel treatment approved for the phase. Display the fictional contact details and verify the email and phone link targets, the email action, and navigation to Contact.
 
-## Phase 08 — Verification and release readiness
+## Phase 08 — Shared layout rollout
 
-- [ ] **08.01 Verify site acceptance** (after 04.03 and 07.01). Run lint and Chromium coverage. Review all page types at the three viewport samples, exercise keyboard and no-JavaScript flows, and compare the five reference compositions. Record results against the specification and rerun checks after fixes.
-- [ ] **08.02 Verify the static release** (after 08.01). Serve only `public/` at a nested path and verify direct routes, links, and assets. Record the publishing decision and deploy to the approved host if publication is authorized.
+- [ ] **08.01 Verify the shared layout across all pages** (after 03.03, 05.02, 06.01, and 07.01). Verify the shared header and footer on every page, including relative links, current-page state, mobile menu behavior, and footer reflow. Apply any social destinations approved for the phase.
+
+## Phase 09 — Verification and release readiness
+
+- [ ] **09.01 Verify site acceptance** (after 05.03 and 08.01). Run lint and Chromium coverage. Review all page types at the three viewport samples, exercise keyboard and no-JavaScript flows, and compare the five reference compositions. Record results against the specification and rerun checks after fixes.
+- [ ] **09.02 Verify the static release** (after 09.01). Serve only `public/` at a nested path and verify direct routes, links, and assets. Record the publishing decision and deploy to the approved host if publication is authorized.

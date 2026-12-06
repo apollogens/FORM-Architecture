@@ -139,14 +139,22 @@
   gap: 0.25rem 0.75rem;
 }
 
-.selected-work__pending {
-  color: var(--color-accent);
+.selected-work__project-link {
+  color: var(--color-text);
 }
 
-@media (width < 48rem) {
-  [data-navigation-loading] .site-header__nav {
-    display: none;
-  }
+.selected-work__project-link,
+.selected-work__all-link {
+  text-decoration: none;
+}
+
+.selected-work__project-link:hover,
+.selected-work__all-link:hover {
+  text-decoration: underline;
+}
+
+.selected-work__project-link:hover {
+  color: var(--color-accent);
 }
 
 @media (min-width: 48rem) {

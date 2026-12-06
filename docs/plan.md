@@ -28,14 +28,21 @@ Manrope was designed by Mikhail Sharanda. `public/fonts/manrope-latin.woff2` is 
 
 - Copy the semantic `.site-header`, `main#main-content`, and `.site-footer` from `public/index.html` when adding a page. Use `.editorial-grid` and the shared header and footer stylesheets. The footer's inner grid repeats the parent track count to keep the rule and columns inside the page gutters. Align the skip link to the main landmark and set `aria-current="page"` on the matching primary and footer links.
 - At 48 rem and wider, place the compact studio lockup on the left and the primary links on the right. Home uses its own studio descriptor. At narrower widths, a native button discloses a single navigation list in the page flow. JavaScript sets `aria-expanded`, closes on Escape, and keeps focus reachable across the breakpoint. The default HTML displays the list when JavaScript is unavailable.
-- Home is live. Projects (`projects/index.html`), About (`about/index.html`), and Contact (`contact/index.html`) are visible pending labels. As each page lands, replace its pending labels with links and adjust paths to keep nested static deployment working. Project detail pages are reached from the Projects index and featured entries.
+- Home and Projects are live. About (`about/index.html`) and Contact (`contact/index.html`) remain visible pending labels. As each page lands, replace its pending labels with links and adjust paths to keep nested static deployment working. The Projects link uses `aria-current="page"` at the index and `aria-current="location"` on detail pages.
 - The footer uses an editorial top rule, a large studio lockup, copyright, navigation, three approved disciplines, and the spec's demo email in the divided contact column. Its desktop columns become a stacked layout with paired Navigation and Services columns at narrow widths. Social links await approved destinations. Newsletter signup remains outside the release scope.
 
 ## Home composition
 
 - The Home header uses the reference's plain studio descriptor and aligns with the masthead and selected work. It retains the shared navigation and mobile disclosure. Manrope supplies the interface typography. Live CSS letterforms follow the reference's unusually wide masthead, with an accessible text heading independent of the shapes or font loading.
 - Selected work uses a stacked layout below 48 rem and two columns in a 67:33 ratio at wider widths. The large exterior photograph leads. The gallery photograph, drawing, and caption occupy the companion column. The companion caption wraps when space is limited. Width and height attributes reserve image space, the exterior photograph has two `srcset` sources, and reduced motion suppresses the wordmark entrance.
-- See [image provenance and encoded sizes](home-assets.md). Keep the featured captions and the index callout noninteractive until the corresponding Projects routes are available. Catalog, detail composition, and working project destinations belong to the separate Projects phase.
+- The featured titles link to their detail pages, and the index callout links to Projects. See [Home image provenance and encoded sizes](home-assets.md).
+
+## Projects and Project Details
+
+- At 64 rem and above, the Projects index places a vertical filter rail beside the catalog. The featured image occupies 62.75% of its row, alongside a solid cobalt information panel. Two asymmetrical preview pairs follow. From 48 rem the filter rail is horizontal and previews sit in one column with side-by-side images and text. At smaller widths the filters form a two-column control grid and preview text sits below each photograph.
+- The index is an HTML ordered list of project links. The filter module reads category attributes from the list, derives counts, reveals the controls after setup, and toggles each list item's `hidden` state. Native buttons retain focus and use `aria-pressed`. A status region announces changes. The full catalog is available without the module.
+- Each `projects/<slug>/index.html` uses the shared `.project-detail` layout and stylesheet. The reusable structure contains a return link, a large heading, a semantic metadata list, a description, and a lead photograph. An optional drawing sits beside the photograph at wider widths and follows it on mobile, as shown on Civic Gallery. Compact sources use a narrower media measure on larger screens.
+- See [Projects image provenance and encoded sizes](project-assets.md). The reference supplies the three fully visible project photographs. Generated photos fill the two partially shown positions and their detail routes.
 
 ## Tooling and delivery
 
@@ -48,9 +55,8 @@ Manrope was designed by Mikhail Sharanda. `public/fonts/manrope-latin.woff2` is 
 
 | Decision | Resolve in |
 | --- | --- |
-| Page-specific responsive compositions | Phases 02–07 as the shared shell, pages, and footer are built |
-| Project Details design and final catalog | Projects phase |
+| Remaining page-specific responsive compositions | Phases 06–08 |
 | Final imagery and copy | Relevant page phase |
-| Contact location panel and map treatment | Phase 06 |
-| Footer social destinations, if approved | Phase 07 |
-| Hosting provider and publication | Phase 08 |
+| Contact location panel and map treatment | Phase 07 |
+| Footer social destinations, if approved | Phase 08 |
+| Hosting provider and publication | Phase 09 |

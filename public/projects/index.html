@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Projects — FORM Architecture Studio</title>
+    <link rel="icon" href="data:,">
+    <link rel="preload" href="../fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../styles/base.css">
+    <link rel="stylesheet" href="../styles/site-header.css">
+    <link rel="stylesheet" href="../styles/site-footer.css">
+    <link rel="stylesheet" href="../styles/projects.css">
+    <script>
+      document.documentElement.dataset.navigationLoading = '';
+      const finishNavigation = () => delete document.documentElement.dataset.navigationLoading;
+      import('../scripts/main.js').then(finishNavigation, finishNavigation);
+    </script>
+    <script type="module" src="../scripts/project-filters.js"></script>
+  </head>
+  <body>
+    <header class="editorial-grid site-header site-header--portfolio">
+      <a class="site-header__skip" href="#main-content">Skip to content</a>
+      <a class="site-header__brand" href="../index.html">
+        <span class="site-header__wordmark">FORM</span>
+        <span class="site-header__descriptor">Architecture<br>studio</span>
+      </a>
+      <button class="site-header__toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" data-menu-toggle hidden>Menu</button>
+      <nav class="site-header__nav" id="primary-navigation" aria-label="Primary">
+        <ul class="site-header__links">
+          <li><a class="site-header__link" href="../index.html">Home</a></li>
+          <li><a class="site-header__link" href="./index.html" aria-current="page">Projects</a></li>
+          <li><span class="site-header__link site-nav__pending">About<span class="site-nav__status"> (coming soon)</span></span></li>
+          <li><span class="site-header__link site-nav__pending">Contact<span class="site-nav__status"> (coming soon)</span></span></li>
+        </ul>
+      </nav>
+    </header>
+    <main class="editorial-grid projects-page" id="main-content" tabindex="-1">
+      <header class="projects-page__intro">
+        <h1>Projects</h1>
+        <p>A selection of our<br class="projects-page__intro-break"> architectural, interior<br class="projects-page__intro-break"> and urban design projects.</p>
+      </header>
+      <section class="projects-catalog" aria-label="Project catalog">
+        <div class="project-filters" role="group" aria-label="Filter by category" data-project-filters hidden>
+          <button type="button" class="project-filters__button" data-filter="all" aria-pressed="true" aria-controls="project-list">
+            All Projects <span data-count></span>
+          </button>
+          <button type="button" class="project-filters__button" data-filter="architecture" aria-pressed="false" aria-controls="project-list">
+            Architecture <span data-count></span>
+          </button>
+          <button type="button" class="project-filters__button" data-filter="interiors" aria-pressed="false" aria-controls="project-list">
+            Interiors <span data-count></span>
+          </button>
+          <button type="button" class="project-filters__button" data-filter="urban-design" aria-pressed="false" aria-controls="project-list">
+            Urban Design <span data-count></span>
+          </button>
+        </div>
+        <p class="project-filters__status" role="status" data-project-status></p>
+        <ol class="project-list" id="project-list" role="list">
+          <li class="project-preview project-preview--featured" data-project-category="architecture">
+            <a class="project-preview__link" href="./courtyard-house/index.html" aria-labelledby="courtyard-house">
+              <img src="../images/courtyard-house-feature.webp" width="655" height="249" fetchpriority="high" alt="Cantilevered beige brick house above dark glazing and a concrete courtyard wall">
+              <div class="project-preview__info">
+                <p class="project-preview__metadata"><span aria-hidden="true">01</span> <time datetime="2024">2024</time></p>
+                <h2 class="project-preview__title" id="courtyard-house">Courtyard House</h2>
+                <p class="project-preview__category">Architecture<span class="project-arrow" aria-hidden="true"></span></p>
+              </div>
+            </a>
+          </li>
+          <li class="project-preview" data-project-category="interiors">
+            <a class="project-preview__link" href="./civic-gallery/index.html" aria-labelledby="civic-gallery">
+              <img src="../images/civic-gallery-preview.webp" width="359" height="166" loading="lazy" decoding="async" alt="Angled sunlight crossing a concrete gallery with a recessed doorway and timber bench">
+              <div class="project-preview__info">
+                <p class="project-preview__metadata"><span aria-hidden="true">02</span> <time datetime="2023">2023</time></p>
+                <h2 class="project-preview__title" id="civic-gallery">Civic Gallery</h2>
+                <p class="project-preview__category">Interiors<span class="project-arrow" aria-hidden="true"></span></p>
+              </div>
+            </a>
+          </li>
+          <li class="project-preview" data-project-category="architecture">
+            <a class="project-preview__link" href="./riverside-pavilion/index.html" aria-labelledby="riverside-pavilion">
+              <img src="../images/riverside-pavilion.webp" width="291" height="166" loading="lazy" decoding="async" alt="Angular concrete pavilion with tree shadows across a pale wall">
+              <div class="project-preview__info">
+                <p class="project-preview__metadata"><span aria-hidden="true">03</span> <time datetime="2023">2023</time></p>
+                <h2 class="project-preview__title" id="riverside-pavilion">Riverside Pavilion</h2>
+                <p class="project-preview__category">Architecture<span class="project-arrow" aria-hidden="true"></span></p>
+              </div>
+            </a>
+          </li>
+          <li class="project-preview" data-project-category="urban-design">
+            <a class="project-preview__link" href="./timber-exchange/index.html" aria-labelledby="timber-exchange">
+              <img src="../images/timber-exchange-480.webp" srcset="../images/timber-exchange-480.webp 480w, ../images/timber-exchange-1200.webp 1200w" sizes="(min-width: 64rem) 28vw, (min-width: 48rem) 55vw, 92vw" width="480" height="240" loading="lazy" decoding="async" alt="Blond timber fins along a market hall facing a paved public courtyard">
+              <div class="project-preview__info">
+                <p class="project-preview__metadata"><span aria-hidden="true">04</span> <time datetime="2022">2022</time></p>
+                <h2 class="project-preview__title" id="timber-exchange">Timber Exchange</h2>
+                <p class="project-preview__category">Urban Design<span class="project-arrow" aria-hidden="true"></span></p>
+              </div>
+            </a>
+          </li>
+          <li class="project-preview" data-project-category="urban-design">
+            <a class="project-preview__link" href="./garden-walk/index.html" aria-labelledby="garden-walk">
+              <img src="../images/garden-walk-480.webp" srcset="../images/garden-walk-480.webp 480w, ../images/garden-walk-1200.webp 1200w" sizes="(min-width: 64rem) 28vw, (min-width: 48rem) 55vw, 92vw" width="480" height="240" loading="lazy" decoding="async" alt="Stone garden path between a pale wall and a shaded border of grasses">
+              <div class="project-preview__info">
+                <p class="project-preview__metadata"><span aria-hidden="true">05</span> <time datetime="2021">2021</time></p>
+                <h2 class="project-preview__title" id="garden-walk">Garden Walk</h2>
+                <p class="project-preview__category">Urban Design<span class="project-arrow" aria-hidden="true"></span></p>
+              </div>
+            </a>
+          </li>
+        </ol>
+      </section>
+    </main>
+    <footer class="editorial-grid site-footer">
+      <div class="site-footer__layout">
+        <div class="site-footer__identity">
+          <a class="site-footer__brand" href="../index.html">
+            <span class="site-footer__wordmark">FORM</span>
+            <span class="site-footer__label">Architecture<br>Studio</span>
+          </a>
+        </div>
+        <nav class="site-footer__navigation" aria-labelledby="footer-navigation">
+          <h2 class="site-footer__label" id="footer-navigation">Navigation</h2>
+          <ul class="site-footer__list">
+            <li><a class="site-footer__link" href="../index.html">Home</a></li>
+            <li><a class="site-footer__link" href="./index.html" aria-current="page">Projects</a></li>
+            <li><span class="site-nav__pending">About<span class="site-nav__status"> (coming soon)</span></span></li>
+            <li><span class="site-nav__pending">Contact<span class="site-nav__status"> (coming soon)</span></span></li>
+          </ul>
+        </nav>
+        <section class="site-footer__services" aria-labelledby="footer-services">
+          <h2 class="site-footer__label" id="footer-services">Services</h2>
+          <ul class="site-footer__list">
+            <li>Architecture</li>
+            <li>Interiors</li>
+            <li>Urban Design</li>
+          </ul>
+        </section>
+        <section class="site-footer__contact" aria-labelledby="footer-contact">
+          <h2 class="site-footer__label" id="footer-contact">Stay in touch</h2>
+          <p>Demo studio email</p>
+          <a class="site-footer__link" href="mailto:hello@form.example">hello@form.example</a>
+        </section>
+        <small class="site-footer__copyright">© 2026 FORM Studio.<br>All rights reserved.</small>
+      </div>
+    </footer>
+  </body>
+</html>
